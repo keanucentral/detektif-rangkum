@@ -1,0 +1,2006 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Detektif Inti Cerita — Belajar Merangkum ASIMBA</title>
+  <style id="critical-preload-style">
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #f0f9ff;
+      color: #1e293b;
+      font-family: 'Nunito', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    svg {
+      max-width: 100%;
+    }
+    .hidden {
+      display: none !important;
+    }
+  </style>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Nunito', sans-serif;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+    .hl-asi {
+      background-color: #fef08a;
+      border-bottom: 3px solid #eab308;
+      color: #713f12;
+      border-radius: 6px;
+      padding: 1px 4px;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+    .hl-m {
+      background-color: #bae6fd;
+      border-bottom: 3px solid #0284c7;
+      color: #0c4a6e;
+      border-radius: 6px;
+      padding: 1px 4px;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+    .hl-ba {
+      background-color: #bbf7d0;
+      border-bottom: 3px solid #16a34a;
+      color: #14532d;
+      border-radius: 6px;
+      padding: 1px 4px;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+    .hl-extra {
+      text-decoration: line-through;
+      text-decoration-color: #f43f5e;
+      text-decoration-thickness: 2px;
+      color: #94a3b8;
+    }
+    .seg-btn {
+      cursor: pointer;
+      transition: all 0.16s ease;
+      border-radius: 6px;
+      padding: 2px 3px;
+    }
+    .seg-btn:hover {
+      background-color: rgba(241, 245, 249, 0.95);
+    }
+    .seg-reading {
+      background-color: #fde68a !important;
+      color: #78350f !important;
+      box-shadow: 0 0 0 2px #f59e0b;
+      border-radius: 6px;
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.95); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.25s ease-out forwards;
+    }
+    @keyframes toastBounce {
+      0% { transform: translate(-50%, -26px) scale(0.9); opacity: 0; }
+      65% { transform: translate(-50%, 5px) scale(1.02); opacity: 1; }
+      100% { transform: translate(-50%, 0) scale(1); opacity: 1; }
+    }
+    .toast-enter {
+      animation: toastBounce 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes toastProgress {
+      from { width: 100%; }
+      to { width: 0%; }
+    }
+    .toast-timer-bar {
+      animation: toastProgress 0.8s linear forwards;
+    }
+    .dnd-block {
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+    }
+    .dnd-dragging {
+      opacity: 0.55;
+      transform: scale(0.97);
+    }
+    .dnd-slot-over {
+      border-color: #4f46e5 !important;
+      background-color: #eef2ff !important;
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.25) !important;
+      transform: scale(1.02);
+    }
+    @keyframes pulseGlowBtn {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 12px rgba(79, 70, 229, 0.55), 0 0 26px rgba(99, 102, 241, 0.35);
+      }
+      50% {
+        transform: scale(1.03);
+        box-shadow: 0 0 22px rgba(79, 70, 229, 0.9), 0 0 38px rgba(129, 140, 248, 0.65);
+      }
+    }
+    .btn-glow-pulse {
+      animation: pulseGlowBtn 1.6s infinite ease-in-out;
+    }
+    @keyframes urgentCountdownBlink {
+      0%, 100% {
+        opacity: 1;
+        transform: scale(1.65) rotate(-4deg);
+        text-shadow: 0 0 10px rgba(239, 68, 68, 0.95), 0 0 22px rgba(220, 38, 38, 0.85), 0 0 34px rgba(185, 28, 28, 0.7);
+      }
+      50% {
+        opacity: 0.35;
+        transform: scale(1.9) rotate(-6deg);
+        text-shadow: 0 0 18px rgba(248, 113, 113, 1), 0 0 32px rgba(239, 68, 68, 0.95), 0 0 46px rgba(220, 38, 38, 0.9);
+      }
+    }
+    .timer-urgent-overflow {
+      display: inline-block;
+      font-style: italic;
+      font-weight: 900;
+      color: #dc2626;
+      z-index: 40;
+      position: relative;
+      animation: urgentCountdownBlink 0.55s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="bg-sky-50/70 text-slate-800 min-h-screen flex flex-col">
+
+  <!-- Floating Notification Toast (0.8s auto-dismiss) -->
+  <div id="floatingToast" class="hidden fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md bg-white rounded-2xl shadow-xl border-2 border-sky-200 overflow-hidden">
+    <div class="p-3.5 flex items-start gap-3">
+      <span id="toastIcon" class="text-xl shrink-0 mt-0.5">🔔</span>
+      <div class="flex-1 min-w-0">
+        <div class="flex items-center justify-between gap-2">
+          <p id="toastTitle" class="font-display font-bold text-sm sm:text-base text-slate-800 truncate">Info Detektif</p>
+          <button type="button" onclick="hideNotification()" aria-label="Tutup notifikasi" class="text-slate-400 hover:text-slate-700 text-sm font-bold px-1.5 py-0.5 rounded-lg">✕</button>
+        </div>
+        <p id="toastMsg" class="text-xs sm:text-sm font-semibold text-slate-600 mt-0.5 leading-snug"></p>
+      </div>
+    </div>
+    <div class="h-1 bg-slate-100 w-full">
+      <div id="toastBar" class="h-full bg-sky-500"></div>
+    </div>
+  </div>
+
+  <!-- Top Header -->
+  <header class="bg-white/95 backdrop-blur border-b border-sky-100 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center text-white shadow-md shrink-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-lg sm:text-xl font-bold text-slate-800 leading-tight">Detektif Inti Cerita</h1>
+          <p class="text-xs sm:text-sm text-slate-500 font-semibold">Mencari <span class="text-amber-600 font-extrabold">ASI</span> • <span class="text-sky-600 font-extrabold">M</span> • <span class="text-emerald-600 font-extrabold">BA</span> lalu Susun Rangkuman</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button type="button" id="sfxToggleBtn" onclick="toggleSfx()" title="Nyalakan/Matikan Efek Suara"
+          class="bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sky-700 px-3 py-1.5 rounded-xl font-bold text-xs sm:text-sm flex items-center gap-1.5 transition cursor-pointer">
+          <span id="sfxIcon">🔊</span>
+          <span class="hidden sm:inline">Efek</span>
+        </button>
+
+        <button type="button" id="ttsToggleBtn" onclick="toggleTts()" title="Nyalakan/Matikan Suara Pembaca"
+          class="bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-700 px-3 py-1.5 rounded-xl font-bold text-xs sm:text-sm flex items-center gap-1.5 transition cursor-pointer">
+          <span id="ttsIcon">🗣️</span>
+          <span class="hidden sm:inline">Suara</span>
+        </button>
+
+        <div class="bg-amber-100 border border-amber-300 px-3 py-1.5 rounded-xl flex items-center gap-1.5 text-amber-800 font-bold text-xs sm:text-sm">
+          <span>⭐</span>
+          <span id="totalScore">0 Poin</span>
+        </div>
+        <button type="button" onclick="toggleGuideModal(true)" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm px-3 py-1.5 rounded-xl transition cursor-pointer">
+          ❓ Rumus
+        </button>
+
+        <!-- Countdown Timer in Top-Right Corner -->
+        <div id="topTimerBadge" title="Sisa Waktu Misi" class="relative overflow-visible bg-amber-100 border-2 border-amber-400 text-amber-950 font-display font-bold px-3 py-1.5 rounded-xl flex items-center gap-1.5 text-xs sm:text-sm shadow-sm">
+          <span>⏱️</span>
+          <span id="topTimerDisplay" class="inline-block">60s</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-5 space-y-6">
+
+    <!-- ASIMBA Quick Reference Strip -->
+    <section class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Kamus Detektif ASIMBA</span>
+        <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg">Rumus: ASI + M + BA = Rangkuman Utuh!</span>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+        <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 flex items-start gap-2.5">
+          <span class="bg-amber-400 text-amber-950 font-display font-bold text-xs px-2 py-1 rounded-lg shrink-0">ASI</span>
+          <div>
+            <p class="font-bold text-sm text-amber-950">Apa &amp; Siapa</p>
+            <p class="text-xs text-amber-800">Tokoh utama atau topik yang dibahas.</p>
+          </div>
+        </div>
+        <div class="bg-sky-50 border border-sky-200 rounded-xl p-3 flex items-start gap-2.5">
+          <span class="bg-sky-500 text-white font-display font-bold text-xs px-2 py-1 rounded-lg shrink-0">M</span>
+          <div>
+            <p class="font-bold text-sm text-sky-950">Mengapa</p>
+            <p class="text-xs text-sky-800">Masalah, penyebab, atau alasan kejadian.</p>
+          </div>
+        </div>
+        <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 flex items-start gap-2.5">
+          <span class="bg-emerald-500 text-white font-display font-bold text-xs px-2 py-1 rounded-lg shrink-0">BA</span>
+          <div>
+            <p class="font-bold text-sm text-emerald-950">Bagaimana Akhirnya</p>
+            <p class="text-xs text-emerald-800">Penyelesaian, cara mengatasi, atau hasil akhir.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Story Selector Tabs (100 Cerita Acak) -->
+    <section class="space-y-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <p class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Pilih Misi Bacaan (100 Cerita Acak • 3–4 Paragraf):</p>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="shuffleAndReloadAllStories()" class="text-xs font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 px-2.5 py-1 rounded-full transition cursor-pointer">
+            🔀 Acak Ulang Cerita
+          </button>
+          <span id="storyCounterBadge" class="text-xs font-bold text-sky-700 bg-sky-100 px-2.5 py-1 rounded-full">Misi 1 / 100</span>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2 max-h-44 overflow-y-auto pr-1 p-1.5 bg-slate-100/70 rounded-2xl border border-slate-200/80" id="storyTabs">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- STEP 1: Interactive Highlighter -->
+    <section class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+        <div>
+          <span class="inline-block bg-amber-100 text-amber-800 font-extrabold text-xs px-2.5 py-1 rounded-lg mb-1">LANGKAH 1 • STABILO INTI CERITA</span>
+          <h2 id="storyTitle" class="text-xl sm:text-2xl font-bold text-slate-800">Judul Bacaan</h2>
+          <p id="storyMeta" class="text-xs sm:text-sm text-slate-500 font-semibold mt-0.5">Kategori bacaan • 3-4 Paragraf</p>
+        </div>
+        <button type="button" id="resetHighlightBtn" onclick="resetCurrentStory()" class="text-xs font-bold text-slate-500 hover:text-rose-600 bg-slate-100 hover:bg-rose-50 px-3 py-2 rounded-xl transition cursor-pointer">
+          🔄 Ulangi Stabilo
+        </button>
+      </div>
+
+      <!-- Highlighter Tool Palette -->
+      <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200/80 space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <p class="text-xs sm:text-sm font-bold text-slate-700">1. Pilih warna stabilo, lalu klik bagian teks yang sesuai (salah memilih: <span class="text-rose-600 font-extrabold">-10 Poin</span>):</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          <button type="button" id="btn-asi" onclick="selectTool('asi')" class="tool-btn ring-2 ring-amber-500 bg-amber-100 text-amber-950 font-bold py-2.5 px-3 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-1.5 transition cursor-pointer">
+            <svg class="w-4 h-4 text-amber-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m9 11-6 6v3h9l3-3"/>
+              <path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/>
+            </svg>
+            <span>ASI (Apa/Siapa)</span>
+          </button>
+          <button type="button" id="btn-m" onclick="selectTool('m')" class="tool-btn bg-white hover:bg-sky-50 border border-slate-200 text-slate-700 font-bold py-2.5 px-3 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-1.5 transition cursor-pointer">
+            <svg class="w-4 h-4 text-sky-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m9 11-6 6v3h9l3-3"/>
+              <path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/>
+            </svg>
+            <span>M (Mengapa)</span>
+          </button>
+          <button type="button" id="btn-ba" onclick="selectTool('ba')" class="tool-btn bg-white hover:bg-emerald-50 border border-slate-200 text-slate-700 font-bold py-2.5 px-3 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-1.5 transition cursor-pointer">
+            <svg class="w-4 h-4 text-emerald-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m9 11-6 6v3h9l3-3"/>
+              <path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/>
+            </svg>
+            <span>BA (Bagaimana Akhirnya)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Reading Passage Box with Speaker Button -->
+      <div class="bg-amber-50/40 border-2 border-amber-200/70 rounded-2xl p-4 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-amber-200/60">
+          <span id="passageHeaderLabel" class="text-xs font-extrabold uppercase tracking-wider text-amber-800 flex items-center gap-1.5">
+            <span>📖</span> Teks Bacaan (3–4 Paragraf)
+          </span>
+          <button type="button" id="readStoryBtn" onclick="toggleReadStory()"
+            class="bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs sm:text-sm px-3.5 py-2 rounded-xl shadow-sm flex items-center gap-2 transition cursor-pointer">
+            <span id="readStoryIcon">🔊</span>
+            <span id="readStoryLabel">Bacakan Cerita</span>
+          </button>
+        </div>
+
+        <div id="passageContainer" class="text-base sm:text-lg leading-relaxed text-slate-800 space-y-4">
+          <!-- Interactive text segments rendered here -->
+        </div>
+      </div>
+
+      <!-- Feedback Banner -->
+      <div id="highlightFeedback" class="hidden rounded-xl p-3.5 text-sm font-bold flex items-center gap-2.5 animate-pop"></div>
+
+      <!-- Live ASIMBA Summary Map -->
+      <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h3 class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-slate-500">Peta Temuan Inti Cerita</h3>
+          <span id="foundCounter" class="text-xs font-extrabold bg-slate-200 text-slate-700 px-2.5 py-0.5 rounded-full">0 / 3 Ditemukan</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-xs sm:text-sm">
+          <div class="bg-white p-3 rounded-xl border border-amber-200">
+            <span class="font-extrabold text-amber-700 block mb-1">ASI — Apa &amp; Siapa:</span>
+            <p id="found-asi" class="text-slate-400 italic">Belum distabilo...</p>
+          </div>
+          <div class="bg-white p-3 rounded-xl border border-sky-200">
+            <span class="font-extrabold text-sky-700 block mb-1">M — Mengapa:</span>
+            <p id="found-m" class="text-slate-400 italic">Belum distabilo...</p>
+          </div>
+          <div class="bg-white p-3 rounded-xl border border-emerald-200">
+            <span class="font-extrabold text-emerald-700 block mb-1">BA — Bagaimana Akhirnya:</span>
+            <p id="found-ba" class="text-slate-400 italic">Belum distabilo...</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2: Single-Row Colorless Drag & Drop ASI-M-BA Blocks with 60s Timer -->
+    <section class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-5">
+      <div class="border-b border-slate-100 pb-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <span class="inline-block bg-indigo-100 text-indigo-800 font-extrabold text-xs px-2.5 py-1 rounded-lg mb-1">LANGKAH 2 • UJI PEMAHAMAN RANGKUMAN</span>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-800">Susun Balok Teks Pola ASI → M → BA</h2>
+          <p class="text-xs sm:text-sm text-slate-500 font-semibold mt-0.5">
+            Susun ketiga balok <span class="text-slate-700 font-extrabold">tanpa warna</span> dari kiri ke kanan menjadi urutan <span class="text-indigo-700 font-extrabold">1. ASI → 2. M → 3. BA</span> sebelum waktu habis!
+          </p>
+        </div>
+        <div class="flex items-center gap-2 overflow-visible">
+          <div id="timerBadge" class="relative overflow-visible bg-amber-100 border border-amber-300 text-amber-900 font-display font-bold px-3.5 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-1.5 shadow-sm">
+            <span>⏱️</span>
+            <span id="dndTimerDisplay" class="inline-block">60 detik</span>
+          </div>
+          <button type="button" id="resetDndBtn" onclick="resetDndPuzzle()" class="text-xs font-bold text-slate-600 hover:text-indigo-700 bg-slate-100 hover:bg-indigo-50 px-3 py-2 rounded-xl transition cursor-pointer">
+            🔄 Ulangi Misi
+          </button>
+        </div>
+      </div>
+
+      <!-- Single Point 1 Block Arrangement Area -->
+      <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-slate-600">1. Seret &amp; Lepas (Drag &amp; Drop) Balok Teks ke Posisi yang Tepat</span>
+          <span class="text-xs font-bold text-indigo-600">Urutan target: 1. ASI • 2. M • 3. BA</span>
+        </div>
+        <div id="dndSingleRow" class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+          <!-- 3 colorless drag-and-drop blocks rendered by JS -->
+        </div>
+      </div>
+
+      <!-- Check Action & Feedback -->
+      <div class="flex flex-wrap items-center justify-center sm:justify-between gap-3 pt-1">
+        <button type="button" id="checkDndBtn" onclick="checkDndOrder()"
+          class="btn-glow-pulse bg-gradient-to-r from-indigo-600 via-blue-600 to-indigo-700 hover:from-indigo-700 hover:to-blue-700 text-white font-display font-bold px-6 py-3.5 rounded-2xl transition flex items-center gap-2.5 text-sm sm:text-base cursor-pointer">
+          <span>✨</span>
+          <span>Periksa ASI-M-BA!</span>
+        </button>
+
+        <span class="text-xs font-semibold text-slate-400">Benar = otomatis lanjut misi berikutnya • Salah / waktu habis = misi gagal</span>
+      </div>
+
+      <div id="dndFeedback" class="hidden rounded-2xl p-4 border-2 space-y-2 animate-pop"></div>
+    </section>
+
+  </main>
+
+  <!-- Formula Guide Modal -->
+  <div id="guideModal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 space-y-4 shadow-xl animate-pop">
+      <div class="flex items-center justify-between">
+        <h3 class="text-xl font-bold text-slate-800">🧭 Cara Kerja Detektif Inti Cerita</h3>
+        <button type="button" onclick="toggleGuideModal(false)" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 font-bold text-slate-600 cursor-pointer">✕</button>
+      </div>
+      <ol class="space-y-3 text-sm text-slate-700 list-decimal pl-5">
+        <li><strong>Baca atau Dengarkan 3 Paragraf:</strong> Setiap cerita berisi 3 paragraf. Letak <strong>ASI</strong>, <strong>M</strong>, dan <strong>BA</strong> bisa muncul di paragraf mana saja secara acak!</li>
+        <li><strong>Stabilo 3 Inti (ASIMBA):</strong> Tandai <strong>ASI</strong> (Apa/Siapa), <strong>M</strong> (Mengapa), dan <strong>BA</strong> (Bagaimana Akhirnya).</li>
+        <li><strong>Susun Blok Tanpa Warna:</strong> Di Langkah 2, seret atau ketuk 3 blok teks netral (tanpa warna) ke dalam urutan <strong>ASI → M → BA</strong> untuk menguji pemahamanmu.</li>
+      </ol>
+      <button type="button" onclick="toggleGuideModal(false)" class="w-full bg-sky-600 hover:bg-sky-700 text-white font-bold py-3 rounded-xl transition cursor-pointer">
+        Siap Berlatih! 🚀
+      </button>
+    </div>
+  </div>
+
+  <!-- Game Over Modal (Ketika Poin Minus) -->
+  <div id="gameOverModal" class="hidden fixed inset-0 bg-slate-900/75 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 space-y-5 shadow-2xl border-2 border-rose-300 text-center animate-pop">
+      <div class="w-16 h-16 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-3xl mx-auto shadow-inner">
+        💥
+      </div>
+      <div class="space-y-1.5">
+        <span class="inline-block bg-rose-100 text-rose-700 font-extrabold text-xs px-3 py-1 rounded-full uppercase tracking-wider">Permainan Berakhir</span>
+        <h3 class="text-2xl font-bold text-slate-800">Poin Kamu Minus!</h3>
+        <p id="gameOverScoreText" class="text-base font-extrabold text-rose-600">Skor Akhir: -10 Poin</p>
+        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed pt-1">
+          Karena total poinmu berada di bawah nol (minus), permainan otomatis berakhir. Yuk, mulai ulang dan lebih teliti membaca setiap paragraf!
+        </p>
+      </div>
+      <button type="button" onclick="restartWholeGame()" class="w-full bg-gradient-to-r from-rose-600 to-orange-600 hover:from-rose-700 hover:to-orange-700 text-white font-display font-bold py-3.5 px-5 rounded-2xl shadow-lg transition cursor-pointer text-sm sm:text-base">
+        🔄 Mulai Permainan Baru
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================
+    // 1. AUDIO SFX, TTS & TOAST NOTIFICATION ENGINE
+    // =========================================================
+    let audioCtx = null;
+    let sfxEnabled = true;
+    let ttsEnabled = true;
+    let isReadingStory = false;
+    let toastTimeout = null;
+    let highlightFeedbackTimer = null;
+    let indonesianVoice = null;
+    let fallbackTtsAudio = null;
+
+    function loadIndonesianVoice() {
+      try {
+        if (!("speechSynthesis" in window)) return;
+        const voices = window.speechSynthesis.getVoices();
+        if (voices && voices.length > 0) {
+          indonesianVoice =
+            voices.find(v => v.lang && v.lang.toLowerCase().includes("id-id")) ||
+            voices.find(v => v.lang && v.lang.toLowerCase().startsWith("id")) ||
+            voices.find(v => v.name && v.name.toLowerCase().includes("indonesia")) ||
+            null;
+        }
+      } catch (e) {}
+    }
+
+    if ("speechSynthesis" in window) {
+      loadIndonesianVoice();
+      if (typeof window.speechSynthesis.onvoiceschanged !== "undefined") {
+        window.speechSynthesis.onvoiceschanged = loadIndonesianVoice;
+      }
+    }
+
+    function initAudio() {
+      try {
+        if (!audioCtx && (window.AudioContext || window.webkitAudioContext)) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          audioCtx = new Ctx();
+        }
+        if (audioCtx && audioCtx.state === "suspended") {
+          audioCtx.resume();
+        }
+        loadIndonesianVoice();
+      } catch (e) {}
+    }
+
+    function playSound(type) {
+      if (!sfxEnabled) return;
+      initAudio();
+      if (!audioCtx) return;
+
+      try {
+        const now = audioCtx.currentTime;
+        const notes = {
+          select: [{ freq: 520, dur: 0.08, delay: 0, wave: "sine" }],
+          correct: [
+            { freq: 587.33, dur: 0.11, delay: 0, wave: "triangle" },
+            { freq: 880, dur: 0.16, delay: 0.09, wave: "triangle" }
+          ],
+          wrong: [
+            { freq: 240, dur: 0.15, delay: 0, wave: "sawtooth" },
+            { freq: 185, dur: 0.22, delay: 0.12, wave: "sawtooth" }
+          ],
+          fanfare: [
+            { freq: 523.25, dur: 0.12, delay: 0, wave: "triangle" },
+            { freq: 659.25, dur: 0.12, delay: 0.1, wave: "triangle" },
+            { freq: 783.99, dur: 0.12, delay: 0.2, wave: "triangle" },
+            { freq: 1046.5, dur: 0.26, delay: 0.3, wave: "triangle" }
+          ]
+        };
+
+        const seq = notes[type] || notes.select;
+        seq.forEach(n => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = n.wave;
+          osc.frequency.setValueAtTime(n.freq, now + n.delay);
+          gain.gain.setValueAtTime(0.14, now + n.delay);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + n.delay + n.dur);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + n.delay);
+          osc.stop(now + n.delay + n.dur + 0.02);
+        });
+      } catch (e) {}
+    }
+
+    function playFallbackAudioTts(text, onEndCallback) {
+      try {
+        if (fallbackTtsAudio) {
+          fallbackTtsAudio.pause();
+          fallbackTtsAudio = null;
+        }
+        const encoded = encodeURIComponent(text.slice(0, 180));
+        const url = `https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=id&q=${encoded}`;
+        fallbackTtsAudio = new Audio(url);
+        fallbackTtsAudio.onended = () => { if (onEndCallback) onEndCallback(); };
+        fallbackTtsAudio.onerror = () => { if (onEndCallback) onEndCallback(); };
+        const p = fallbackTtsAudio.play();
+        if (p && typeof p.catch === "function") {
+          p.catch(() => { if (onEndCallback) onEndCallback(); });
+        }
+      } catch (e) {
+        if (onEndCallback) onEndCallback();
+      }
+    }
+
+    function speakText(text, onEndCallback, forceSpeak) {
+      if (!forceSpeak && !ttsEnabled) {
+        if (onEndCallback) onEndCallback();
+        return;
+      }
+      initAudio();
+
+      if ("speechSynthesis" in window) {
+        try {
+          window.speechSynthesis.resume();
+          window.speechSynthesis.cancel();
+          loadIndonesianVoice();
+
+          const utter = new SpeechSynthesisUtterance(text);
+          utter.lang = "id-ID";
+          if (indonesianVoice) {
+            utter.voice = indonesianVoice;
+          }
+          utter.volume = 1.0;
+          utter.rate = 1.02;
+          utter.pitch = 1.05;
+
+          let finished = false;
+          const finishOnce = () => {
+            if (finished) return;
+            finished = true;
+            if (onEndCallback) onEndCallback();
+          };
+
+          // Cadangan jika speechSynthesis macet/silent di beberapa browser mobile/iFrame
+          const watchdog = setTimeout(() => {
+            if (!window.speechSynthesis.speaking && !finished) {
+              playFallbackAudioTts(text, finishOnce);
+            }
+          }, 350);
+
+          utter.onend = () => {
+            clearTimeout(watchdog);
+            finishOnce();
+          };
+          utter.onerror = () => {
+            clearTimeout(watchdog);
+            playFallbackAudioTts(text, finishOnce);
+          };
+
+          window.speechSynthesis.speak(utter);
+          return;
+        } catch (e) {}
+      }
+
+      playFallbackAudioTts(text, onEndCallback);
+    }
+
+    function speakPenaltyTts() {
+      const state = storyState[currentStoryIdx];
+      const rem = state ? Math.max(0, state.timeLeft - 5) : 55;
+      const phrase = `Kamu Salah! poin dikurangi 10. Waktunya tinggal: ${rem} detik`;
+      speakText(phrase, null, true);
+    }
+
+    function speakCustomTts(phrase) {
+      if (!phrase) return;
+      speakText(phrase, null, true);
+    }
+
+    function toggleSfx() {
+      sfxEnabled = !sfxEnabled;
+      const iconEl = document.getElementById("sfxIcon");
+      if (iconEl) iconEl.textContent = sfxEnabled ? "🔊" : "🔇";
+      if (sfxEnabled) playSound("select");
+    }
+
+    function toggleTts() {
+      ttsEnabled = !ttsEnabled;
+      const iconEl = document.getElementById("ttsIcon");
+      if (iconEl) iconEl.textContent = ttsEnabled ? "🗣️" : "🤐";
+      if (!ttsEnabled) stopStoryReading();
+    }
+
+    function stopStoryReading() {
+      isReadingStory = false;
+      try {
+        if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+        if (fallbackTtsAudio) {
+          fallbackTtsAudio.pause();
+          fallbackTtsAudio = null;
+        }
+      } catch (e) {}
+      document.querySelectorAll(".seg-reading").forEach(el => el.classList.remove("seg-reading"));
+      const iconEl = document.getElementById("readStoryIcon");
+      const labelEl = document.getElementById("readStoryLabel");
+      if (iconEl) iconEl.textContent = "🔊";
+      if (labelEl) labelEl.textContent = "Bacakan Cerita";
+    }
+
+    function toggleReadStory() {
+      initAudio();
+      if (isReadingStory) {
+        stopStoryReading();
+        return;
+      }
+      if (!ttsEnabled) {
+        ttsEnabled = true;
+        const ttsIcon = document.getElementById("ttsIcon");
+        if (ttsIcon) ttsIcon.textContent = "🗣️";
+      }
+
+      const story = STORIES[currentStoryIdx];
+      if (!story) return;
+
+      const queue = [];
+      story.paragraphs.forEach((p, pIdx) => {
+        p.segments.forEach((s, sIdx) => {
+          queue.push({ id: `seg-${pIdx}-${sIdx}`, text: s.text });
+        });
+      });
+
+      isReadingStory = true;
+      const iconEl = document.getElementById("readStoryIcon");
+      const labelEl = document.getElementById("readStoryLabel");
+      if (iconEl) iconEl.textContent = "⏹️";
+      if (labelEl) labelEl.textContent = "Hentikan Bacaan";
+
+      let step = 0;
+      function readNext() {
+        if (!isReadingStory || step >= queue.length) {
+          stopStoryReading();
+          return;
+        }
+        document.querySelectorAll(".seg-reading").forEach(el => el.classList.remove("seg-reading"));
+        const item = queue[step];
+        const segEl = document.getElementById(item.id);
+        if (segEl) segEl.classList.add("seg-reading");
+
+        step++;
+        speakText(item.text, readNext);
+      }
+
+      readNext();
+    }
+
+    function hideNotification() {
+      const toast = document.getElementById("floatingToast");
+      if (toast) toast.classList.add("hidden");
+    }
+
+    function showNotification(title, msg, variant, icon, ttsMode) {
+      const toast = document.getElementById("floatingToast");
+      const titleEl = document.getElementById("toastTitle");
+      const msgEl = document.getElementById("toastMsg");
+      const iconEl = document.getElementById("toastIcon");
+      const barEl = document.getElementById("toastBar");
+
+      if (ttsMode === true || ttsMode === "wrong") {
+        speakPenaltyTts();
+      } else if (typeof ttsMode === "string" && ttsMode.length > 0) {
+        speakCustomTts(ttsMode);
+      }
+
+      if (!toast) return;
+      const styles = {
+        info: { border: "border-sky-300", bar: "bg-sky-500" },
+        success: { border: "border-emerald-400", bar: "bg-emerald-500" },
+        warning: { border: "border-rose-400", bar: "bg-rose-500" },
+        celebrate: { border: "border-amber-400", bar: "bg-amber-500" }
+      };
+      const st = styles[variant] || styles.info;
+
+      toast.className = `fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md bg-white rounded-2xl shadow-xl border-2 ${st.border} overflow-hidden toast-enter`;
+      if (titleEl) titleEl.textContent = title;
+      if (msgEl) msgEl.textContent = msg;
+      if (iconEl) iconEl.textContent = icon || "🔔";
+
+      if (barEl) {
+        barEl.className = `h-full ${st.bar}`;
+        barEl.classList.remove("toast-timer-bar");
+        void barEl.offsetWidth;
+        barEl.classList.add("toast-timer-bar");
+      }
+
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(hideNotification, 800);
+    }
+
+    // =========================================================
+    // 2. STORY DATA (100 STORIES • 3–4 PARAGRAPHS EACH • RANDOMIZED ORDER ON LOAD)
+    // =========================================================
+    const CURATED_STORIES = [
+      {
+        rawTitle: "Kancil & Jembatan Bambu",
+        category: "Fabel",
+        paragraphs: [
+          {
+            segments: [
+              { text: "Hujan deras semalam membuat air sungai meluap dan menghanyutkan jembatan kayu satu-satunya.", role: "m" },
+              { text: "Padahal di seberang sungai terdapat kebun jagung yang mulai menguning.", role: "extra" }
+            ]
+          },
+          {
+            segments: [
+              { text: "Kancil dan para kelinci berdiri kebingungan di tepi sungai pagi itu.", role: "asi" },
+              { text: "Bulu-bulu mereka terasa dingin terkena embun pagi yang tebal.", role: "extra" }
+            ]
+          },
+          {
+            segments: [
+              { text: "Akhirnya, Kancil mengajak kelinci mengumpulkan batang bambu kering untuk diikat menjadi rakit penyeberangan.", role: "ba" },
+              { text: "Semua hewan pun bisa menyeberang dengan selamat.", role: "extra" }
+            ]
+          },
+          {
+            segments: [
+              { text: "Setelah sampai di kebun seberang, mereka memetik jagung secukupnya lalu berbagi secara adil.", role: "extra" },
+              { text: "Rakit bambu itu kemudian ditambatkan rapi di pohon besar agar dapat dipakai kembali.", role: "extra" }
+            ]
+          }
+        ]
+      },
+      {
+        rawTitle: "Terumbu Karang Memutih",
+        category: "Teks IPA",
+        paragraphs: [
+          {
+            segments: [
+              { text: "Terumbu karang warna-warni di Taman Laut Bunaken menjadi rumah bagi ribuan ikan kecil.", role: "asi" },
+              { text: "Banyak penyelam datang dari berbagai negara untuk melihat keindahannya.", role: "extra" }
+            ]
+          },
+          {
+            segments: [
+              { text: "Oleh sebab itu, para relawan menanam kembali bibit karang baru di kerangka besi bawah laut.", role: "ba" },
+              { text: "Kegiatan pelestarian ini dilakukan rutin setiap akhir pekan.", role: "extra" }
+            ]
+          },
+          {
+            segments: [
+              { text: "Suhu air laut yang meningkat membuat alga pergi sehingga karang berubah pucat dan rapuh.", role: "m" },
+              { text: "Jika dibiarkan terus, ikan-ikan kecil akan kehilangan tempat berlindung.", role: "extra" }
+            ]
+          }
+        ]
+      },
+      {
+        rawTitle: "Koperasi Kejujuran Sekolah",
+        category: "Cerita Pendek",
+        paragraphs: [
+          {
+            segments: [
+              { text: "Di sudut lorong kelas empat, berdiri sebuah rak buku dan alat tulis tanpa penjaga.", role: "extra" },
+              { text: "Murid-murid kelas empat mengelola Koperasi Kejujuran yang menyediakan pensil dan penghapus.", role: "asi" }
+            ]
+          },
+          {
+            segments: [
+              { text: "Beberapa siswa sering lupa membawa alat tulis saat ulangan mendadak berlangsung.", role: "m" },
+              { text: "Mereka biasanya panik meminjam ke kelas sebelah sebelum bel berbunyi.", role: "extra" }
+            ]
+          },
+          {
+            segments: [
+              { text: "Dengan koperasi ini, siswa cukup mengambil barang dan memasukkan uang pas ke kotak kaleng.", role: "ba" },
+              { text: "Setiap hari Jumat, bendahara kelas menghitung uang yang selalu cocok jumlahnya.", role: "extra" }
+            ]
+          },
+          {
+            segments: [
+              { text: "Keuntungan kecil dari penjualan alat tulis itu ditabung untuk membeli buku cerita baru di pojok baca.", role: "extra" },
+              { text: "Kepala sekolah memberikan piagam penghargaan atas sikap jujur seluruh siswa.", role: "extra" }
+            ]
+          }
+        ]
+      },
+      {
+        rawTitle: "Banjir di Kampung Melati",
+        category: "Teks Lingkungan",
+        paragraphs: [
+          {
+            segments: [
+              { text: "Warga Kampung Melati segera bekerja sama membuat lubang biopori dan mengeruk lumpur selokan.", role: "ba" },
+              { text: "Ibu-ibu menyiapkan teh hangat dan pisang rebus untuk warga yang bekerja.", role: "extra" }
+            ]
+          },
+          {
+            segments: [
+              { text: "Saluran air tersumbat oleh tumpukan ranting serta botol plastik yang dibuang sembarangan.", role: "m" },
+              { text: "Bau tidak sedap pun tercium setiap kali hujan turun rintik-rintik.", role: "extra" }
+            ]
+          },
+          {
+            segments: [
+              { text: "Permukiman penduduk di Kampung Melati sering tergenang air setinggi mata kaki.", role: "asi" },
+              { text: "Anak-anak terpaksa melepas sepatu mereka saat berangkat ke sekolah.", role: "extra" }
+            ]
+          }
+        ]
+      },
+      {
+        rawTitle: "Burung Pipit & Padi Emas",
+        category: "Fabel",
+        paragraphs: [
+          {
+            segments: [
+              { text: "Pak Tani memasang orang-orangan sawah bertopi caping di tengah petak sawahnya.", role: "extra" },
+              { text: "Kawanan burung pipit kecil selalu hinggap beramai-ramai di sawah Pak Tani.", role: "asi" }
+            ]
+          },
+          {
+            segments: [
+              { text: "Supaya sawah tetap aman tanpa menyakiti burung, Pak Tani menabur biji jagung khusus di tepi pematang.", role: "ba" },
+              { text: "Burung-burung pipit pun berkicau riang mematuki biji di pinggir sawah.", role: "extra" }
+            ]
+          },
+          {
+            segments: [
+              { text: "Burung-burung itu mematuki bulir padi yang mulai menguning karena kesulitan mencari ulat di hutan.", role: "m" },
+              { text: "Musim kemarau panjang membuat pepohonan di bukit kehilangan banyak daun.", role: "extra" }
+            ]
+          },
+          {
+            segments: [
+              { text: "Menjelang masa panen tiba, batang padi tumbuh subur dan menghasilkan gabah melimpah.", role: "extra" },
+              { text: "Pak Tani bersyukur karena alam dan makhluk hidup dapat hidup berdampingan.", role: "extra" }
+            ]
+          }
+        ]
+      },
+      {
+        rawTitle: "Gunung Meletus & Abu Vulkanik",
+        category: "Teks IPA",
+        paragraphs: [
+          {
+            segments: [
+              { text: "Tekanan magma dari perut bumi mendorong batuan panas keluar melalui kawah gunung.", role: "m" },
+              { text: "Suara gemuruh terdengar hingga ke desa-desa di kaki bukit.", role: "extra" }
+            ]
+          },
+          {
+            segments: [
+              { text: "Petugas pos pemantau segera membunyikan sirene dan mengarahkan warga menuju tenda pengungsian aman.", role: "ba" },
+              { text: "Masker dibagikan gratis agar warga tidak menghirup debu halus.", role: "extra" }
+            ]
+          },
+          {
+            segments: [
+              { text: "Gunung Merapi menyemburkan kepulan abu vulkanik tebal ke langit pagi.", role: "asi" },
+              { text: "Atap rumah warga tampak berwarna kelabu tertutup lapisan abu tipis.", role: "extra" }
+            ]
+          }
+        ]
+      },
+      {
+        rawTitle: "Sepeda Rantai Putus",
+        category: "Cerita Pendek",
+        paragraphs: [
+          {
+            segments: [
+              { text: "Raka mengayuh sepeda birunya menyusuri jalan setapak menuju lapangan desa.", role: "asi" },
+              { text: "Di keranjang sepedanya tersimpan sebuah bola sepak baru berwarna oranye.", role: "extra" }
+            ]
+          },
+          {
+            segments: [
+              { text: "Rantai sepedanya tiba-tiba terlepas karena Raka mengayuh terlalu kencang di jalan berbatu.", role: "m" },
+              { text: "Sepeda itu langsung berhenti mendadak di bawah pohon mangga.", role: "extra" }
+            ]
+          },
+          {
+            segments: [
+              { text: "Dengan tenang, Raka membalikkan sepedanya lalu memasang kembali rantai ke roda gigi memakai ranting kayu.", role: "ba" },
+              { text: "Tangannya tetap bersih dan ia tiba di lapangan tepat waktu.", role: "extra" }
+            ]
+          },
+          {
+            segments: [
+              { text: "Teman-teman di lapangan menyambut Raka dengan gembira lalu segera membagi tim.", role: "extra" },
+              { text: "Pertandingan persahabatan sore itu berlangsung seru hingga matahari terbenam.", role: "extra" }
+            ]
+          }
+        ]
+      },
+      {
+        rawTitle: "Lebah Madu di Kebun Jeruk",
+        category: "Teks Sains",
+        paragraphs: [
+          {
+            segments: [
+              { text: "Petani jeruk memutuskan menanam bunga matahari di sekeliling kebun untuk mengundang lebah kembali.", role: "ba" },
+              { text: "Warna kuning cerah bunga matahari terlihat indah dari kejauhan.", role: "extra" }
+            ]
+          },
+          {
+            segments: [
+              { text: "Populasi lebah madu di kebun jeruk Desa Sukamaju sempat berkurang drastis.", role: "asi" },
+              { text: "Akibatnya, banyak bunga jeruk yang gugur sebelum menjadi buah.", role: "extra" }
+            ]
+          },
+          {
+            segments: [
+              { text: "Penyemprotan pembasmi serangga berlebihan membuat lebah tidak berani mendekati bunga jeruk.", role: "m" },
+              { text: "Padahal lebah sangat berjasa membantu proses penyerbukan alami.", role: "extra" }
+            ]
+          }
+        ]
+      },
+      {
+        rawTitle: "Festival Layang-Layang",
+        category: "Cerita Budaya",
+        paragraphs: [
+          {
+            segments: [
+              { text: "Angin pantai bertiup terlalu kencang hingga benang beberapa layang-layang peserta hampir putus.", role: "m" },
+              { text: "Penonton bersorak tegang melihat layang-layang naga meliuk-liuk di udara.", role: "extra" }
+            ]
+          },
+          {
+            segments: [
+              { text: "Nadia dan kakaknya mengikuti lomba layang-layang hias di Pantai Parangtritis.", role: "asi" },
+              { text: "Layang-layang mereka berbentuk burung merak dengan ekor pita warna-warni.", role: "extra" }
+            ]
+          },
+          {
+            segments: [
+              { text: "Nadia segera mengulur benang lebih panjang dan menyesuaikan ikatan tali goci agar layang-layang kembali stabil.", role: "ba" },
+              { text: "Layang-layang merak milik mereka pun terbang paling tinggi dan meraih juara.", role: "extra" }
+            ]
+          }
+        ]
+      },
+      {
+        rawTitle: "Kompas & Pendaki Cilik",
+        category: "Cerita Petualangan",
+        paragraphs: [
+          {
+            segments: [
+              { text: "Kabut putih turun menyelimuti jalur pendakian sehingga papan penunjuk arah tidak terlihat jelas.", role: "m" },
+              { text: "Udara pegunungan terasa sangat sejuk menyentuh wajah.", role: "extra" }
+            ]
+          },
+          {
+            segments: [
+              { text: "Regu Pramuka Garuda sedang berlatih menjelajah alam di Bukit Pinang.", role: "asi" },
+              { text: "Setiap anggota membawa ransel kecil berisi air minum dan jas hujan.", role: "extra" }
+            ]
+          },
+          {
+            segments: [
+              { text: "Pemimpin regu mengeluarkan kompas saku dan peta jalur untuk menentukan arah selatan menuju pos induk.", role: "ba" },
+              { text: "Seluruh anggota regu berhasil sampai di pos induk sebelum sore tiba.", role: "extra" }
+            ]
+          },
+          {
+            segments: [
+              { text: "Di pos induk, kakak pembina memuji ketelitian regu Garuda dalam membaca tanda alam.", role: "extra" },
+              { text: "Mereka lalu menyalakan api unggun kecil sambil menyanyikan lagu pramuka.", role: "extra" }
+            ]
+          }
+        ]
+      },
+      {
+        rawTitle: "Garam dari Tambak Pesisir",
+        category: "Teks IPS",
+        paragraphs: [
+          {
+            segments: [
+              { text: "Para petambak garam di pesisir Madura menjemur air laut di petak-petak tanah datar.", role: "asi" },
+              { text: "Hamparan tambak terlihat berkilau putih saat matahari bersinar terik.", role: "extra" }
+            ]
+          },
+          {
+            segments: [
+              { text: "Petambak menutup permukaan tambak dengan terpal plastik tebal dan mengalirkan air laut ke bak penampung.", role: "ba" },
+              { text: "Butiran garam putih bersih pun berhasil dipanen lebih cepat.", role: "extra" }
+            ]
+          },
+          {
+            segments: [
+              { text: "Cuaca mendung yang datang tiba-tiba membuat air laut sulit menguap menjadi kristal garam.", role: "m" },
+              { text: "Padahal garam sangat dibutuhkan warga untuk memasak sehari-hari.", role: "extra" }
+            ]
+          }
+        ]
+      },
+      {
+        rawTitle: "Rumah Pohon & Tupai Merah",
+        category: "Fabel",
+        paragraphs: [
+          {
+            segments: [
+              { text: "Tupai Merah dan burung pelatuk bahu-membahu mengumpulkan ranting kering serta lumut untuk menambal lubang dahan.", role: "ba" },
+              { text: "Kini rumah pohon mereka kembali hangat dan kering saat hujan turun.", role: "extra" }
+            ]
+          },
+          {
+            segments: [
+              { text: "Dahan tempat sarangnya berada retak tertiup angin malam sehingga air hujan menetes masuk.", role: "m" },
+              { text: "Persediaan kacang kenari milik Tupai Merah hampir basah semuanya.", role: "extra" }
+            ]
+          },
+          {
+            segments: [
+              { text: "Tupai Merah tinggal di sebuah lubang pohon ek tua di tengah hutan pinus.", role: "asi" },
+              { text: "Setiap pagi ia melompat lincah dari satu cabang ke cabang lainnya.", role: "extra" }
+            ]
+          }
+        ]
+      }
+    ];
+
+    // Generator 88 cerita tematik kaya variasi sehingga total genap 100 cerita (masing-masing 3 atau 4 paragraf)
+    const GENERATED_SCENARIOS = [
+      { title: "Perpustakaan Keliling Desa", cat: "Cerita Sosial", asi: "Pak Budi mengendarai motor roda tiga berisi rak buku keliling ke desa terpencil.", m: "Anak-anak di dusun lereng bukit belum memiliki gedung perpustakaan yang dekat.", ba: "Pak Budi rutin meminjamkan buku cerita bergambar setiap hari Minggu di balai desa.", ex1: "Ratusan buku tersusun rapi berdasarkan warna sampul dan usia pembaca.", ex2: "Anak-anak duduk melingkar di tikar pandan sambil membaca dengan antusias.", ex3: "Beberapa ibu juga ikut meminjam buku resep masakan dan panduan berkebun." },
+      { title: "Penyu Hijau di Pantai Sukamade", cat: "Teks Lingkungan", asi: "Tukik atau anak penyu hijau baru saja menetas dari pasir Pantai Sukamade.", m: "Cahaya lampu permukiman dan burung pemangsa membuat tukik tersesat menjauhi laut.", ba: "Petugas konservasi memadamkan lampu pantai dan mengawal tukik berjalan menuju ombak.", ex1: "Induk penyu biasanya bertelur di pasir pantai yang sunyi pada malam hari.", ex2: "Wisatawan yang berkunjung diminta menjaga jarak agar tidak menginjak sarang.", ex3: "Jejak kaki mungil tukik terlihat memanjang menuju bibir pantai yang berbusa." },
+      { title: "Jam Dinding Ruang Kelas", cat: "Cerita Pendek", asi: "Beni dan Siska bertugas menjadi petugas piket pagi di kelas lima.", m: "Jam dinding kelas tiba-tiba berhenti berdetak karena baterainya sudah habis.", ba: "Beni segera melapor kepada guru dan mengganti baterai jam memakai stok dari kantor.", ex1: "Papan tulis sudah dibersihkan hingga mengilap sebelum bel masuk berbunyi.", ex2: "Pot bunga di meja guru juga disiram dengan air secukupnya.", ex3: "Kini seluruh siswa dapat mengetahui waktu istirahat dengan tepat." },
+      { title: "Kincir Angin Pembangkit Listrik", cat: "Teks IPA", asi: "Warga Desa Pantai Baru memanfaatkan tiupan angin laut melalui menara kincir angin.", m: "Pasokan listrik dari pusat kota sering padam saat cuaca buruk melanda pesisir.", ba: "Turbin kincir angin mengubah energi gerak angin menjadi listrik untuk menyalakan lampu rumah.", ex1: "Baling-baling raksasa berwarna putih itu berputar anggun di tepi tebing.", ex2: "Anak-anak dapat belajar pada malam hari dengan penerangan yang terang.", ex3: "Energi angin termasuk sumber daya alam terbarukan yang ramah lingkungan." },
+      { title: "Semut Hitam & Roti Manis", cat: "Fabel", asi: "Sekelompok semut hitam menemukan remah roti manis di dekat batang pohon jambu.", m: "Potongan roti itu terlalu berat untuk diangkat oleh satu ekor semut saja.", ba: "Para semut memanggil kawanannya lalu berbaris mengangkat potongan roti bersama-sama.", ex1: "Antena mereka bergerak lincah saling memberi tanda di sepanjang jalan tanah.", ex2: "Seekor belalang hijau sempat memperhatikan kerja keras mereka dari balik daun.", ex3: "Dalam waktu singkat, makanan itu berhasil masuk ke dalam sarang bawah tanah." },
+      { title: "Taman Hidroponik Sekolah", cat: "Teks Sains", asi: "Siswa kelas empat menanam sayuran selada dan bayam menggunakan pipa paralon hidroponik.", m: "Halaman belakang sekolah berlantai semen sehingga tidak memiliki lahan tanah subur.", ba: "Mereka mengalirkan air bernutrisi melalui pipa paralon agar akar tanaman tumbuh subur.", ex1: "Setiap pagi petugas piket mengecek kejernihan air dan sinar matahari di taman.", ex2: "Daun selada hijau segar tampak memenuhi lubang tanam tanpa ada lumpur.", ex3: "Hasil panen sayuran dimasak bersama saat acara makan sehat di sekolah." },
+      { title: "Gamelan Bambu Sanggar Seni", cat: "Cerita Budaya", asi: "Kelompok musik anak-anak Sanggar Melati berlatih memainkan alat musik angklung dan calung.", m: "Beberapa ruas bambu mengeluarkan bunyi sumbang karena udara terlalu lembap.", ba: "Pelatih sanggar menjemur alat musik bambu di teras lalu menyetem ulang nadanya.", ex1: "Alunan nada pentatonis terdengar merdu menggema di pendopo desa.", ex2: "Para penari cilik ikut berlatih gerakan selendang mengikuti irama kendang.", ex3: "Mereka bersiap tampil pada perayaan hari kemerdekaan tingkat kecamatan." },
+      { title: "Jembatan Gantung Lembah Hijau", cat: "Teks IPS", asi: "Penduduk Desa Lembah Hijau setiap hari melintasi sungai berarus deras menuju pasar.", m: "Perahu kayu kecil sering tidak bisa beroperasi ketika debit air sungai naik.", ba: "Pemerintah daerah bersama warga membangun jembatan gantung baja yang kokoh di atas sungai.", ex1: "Hasil kebun berupa pisang, kopi, dan sayuran diangkut memakai keranjang rotan.", ex2: "Kini anak-anak tidak perlu lagi memutar jalan sejauh lima kilometer ke sekolah.", ex3: "Papan kayu jembatan dicat merah putih sehingga tampak mencolok dari kejauhan." },
+      { title: "Kucing Belang & Anak Ayam", cat: "Fabel", asi: "Induk ayam betina menjaga lima anak ayamnya yang sedang mematuki cacing di halaman.", m: "Seekor burung elang terbang rendah mengintai anak-anak ayam dari atas dahan.", ba: "Kucing belang sahabat induk ayam mengeong keras dan melompat mengusir burung elang itu.", ex1: "Anak-anak ayam berbulu kuning lembut itu berlindung di balik sayap induknya.", ex2: "Kucing belang sering tidur siang di beranda rumah dekat kandang ayam.", ex3: "Sejak hari itu, induk ayam selalu berbagi makanan dengan kucing belang." },
+      { title: "Bank Sampah Ceria", cat: "Teks Lingkungan", asi: "Ibu-ibu dan anak-anak RW 05 mendirikan Bank Sampah Ceria setiap Sabtu pagi.", m: "Tumpukan botol plastik dan kardus bekas sebelumnya menumpuk di pinggir jalan.", ba: "Warga memilah sampah anorganik lalu menukarnya menjadi saldo tabungan di buku kas.", ex1: "Timbangan gantung disiapkan di depan pos ronda untuk mencatat berat sampah.", ex2: "Kardus bekas diikat rapi sebelum diangkut oleh petugas daur ulang.", ex3: "Lingkungan RW 05 kini terlihat bersih, asri, dan bebas dari jentik nyamuk." },
+      { title: "Lomba Dayung Perahu Naga", cat: "Cerita Budaya", asi: "Tim dayung remaja Putra Bahari mengikuti perlombaan perahu naga di sungai kota.", m: "Irama dayung mereka sempat tidak seirama sehingga haluan perahu berbelok ke kiri.", ba: "Penabuh genderang di ujung perahu mengatur ketukan tempo agar semua pendayung bergerak serentak.", ex1: "Ribuan penonton memadati jembatan dan tepi sungai sambil mengibarkan bendera kecil.", ex2: "Perahu panjang berhiaskan kepala naga itu meluncur membelah permukaan air.", ex3: "Tim Putra Bahari berhasil menyentuh garis finis hanya selisih setengah detik." },
+      { title: "Teleskop di Bukit Bintang", cat: "Teks Sains", asi: "Anggota klub astronomi cilik berkemah di Bukit Bintang untuk mengamati gerhana bulan.", m: "Lensa teleskop tampak buram akibat embun malam yang menempel di kaca.", ba: "Kakak pembina membersihkan lensa dengan kain mikrofiber khusus dan memasang pelindung embun.", ex1: "Langit malam tampak cerah bertabur ribuan bintang tanpa tertutup awan.", ex2: "Bulan purnama perlahan berubah warna menjadi kemerahan saat memasuki bayangan bumi.", ex3: "Setiap peserta mencatat waktu perubahan fase gerhana di buku pengamatan." },
+      { title: "Batik Tulis Daun Jati", cat: "Cerita Budaya", asi: "Pengrajin batik di Desa Giriloyo membuat kain batik tulis bermotif flora dan fauna.", m: "Pewarna kimia pabrikan mencemari aliran parit kecil di belakang bengkel batik.", ba: "Para pengrajin beralih menggunakan pewarna alami dari daun jati, kulit mahoni, dan secang.", ex1: "Canting berisi malam panas digoreskan perlahan mengikuti pola pensil di kain mori.", ex2: "Warna cokelat kemerahan dari rebusan daun jati menghasilkan corak yang elegan.", ex3: "Kain batik ramah lingkungan ini diminati pembeli dari dalam dan luar negeri." },
+      { title: "Dokter Gigi Cilik", cat: "Cerita Kesehatan", asi: "Siswa kelas tiga mengikuti pelatihan Dokter Gigi Cilik di aula puskesmas.", m: "Banyak anak masih menyikat gigi secara terburu-buru sehingga sisa makanan tertinggal.", ba: "Dokter gigi mempraktikkan cara menyikat gigi memutar selama dua menit memakai model rahang.", ex1: "Setiap peserta mendapat sikat gigi baru berbulu lembut dan pasta gigi berfluoride.", ex2: "Poster gambar gigi sehat dan gigi berlubang dipajang di dinding aula.", ex3: "Para siswa berjanji rutin menyikat gigi setelah sarapan dan sebelum tidur." },
+      { title: "Kereta Api & Palang Pintu", cat: "Teks IPS", asi: "Pak Darmo bertugas menjaga pos perlintasan kereta api di jalur lintas selatan.", m: "Beberapa pengendara motor nekat menerobos saat sinyal bunyi peringatan mulai menyala.", ba: "Pak Darmo segera menurunkan palang pintu otomatis dan meniup peluit tegas demi keselamatan.", ex1: "Jadwal keberangkatan kereta ekspres tercatat rapi di papan tulis dalam pos.", ex2: "Lampu merah berkedip terang memberi tanda bahwa kereta akan melintas dalam hitungan detik.", ex3: "Setelah kereta lewat, lalu lintas kembali berjalan tertib dan aman." },
+      { title: "Gajah Sumatera & Mata Air", cat: "Fabel", asi: "Kawanan gajah Sumatera berjalan menyusuri hutan lindung mencari sumber air minum.", m: "Musim kemarau panjang membuat kubangan air di lembah mengering total.", ba: "Gajah tertua menuntun kawanan menggali dasar sungai kering memakai gading dan belalainya hingga air memancar.", ex1: "Anak gajah berjalan tepat di tengah barisan agar terlindungi dari bahaya.", ex2: "Telinga lebar mereka sesekali dikibaskan untuk mengusir lalat hutan.", ex3: "Hewan-hewan kecil seperti rusa dan kera ikut minum di kubangan air buatan gajah." },
+      { title: "Wayang Kulit Kardus Bekas", cat: "Cerita Kreatif", asi: "Dito dan ayahnya membuat tokoh wayang kulit dari kardus kemasan bekas.", m: "Harga wayang kulit asli terlalu mahal untuk tugas pementasan drama di sekolah.", ba: "Mereka menggambar pola tokoh Punakawan, memotong kardus, lalu memasang tangkai bambu sebagai pegangan.", ex1: "Cat air warna emas dan hitam dioleskan agar ukiran wayang terlihat hidup.", ex2: "Layar kain putih dan lampu senter disiapkan untuk latihan pertunjukan bayangan.", ex3: "Teman-teman sekelas bertepuk tangan meriah saat Dito memainkan suara tokoh Semar." },
+      { title: "Hutan Bakau Pesisir Utara", cat: "Teks Lingkungan", asi: "Kelompok pecinta alam menanam ribuan bibit pohon bakau di pesisir pantai utara.", m: "Gelombang pasang air laut terus mengikis daratan pantai hingga mendekati jalan desa.", ba: "Akar-akar pohon bakau yang tumbuh rapat menahan hempasan ombak serta mencegah abrasi.", ex1: "Bibit bakau ditanam berjarak teratur di lumpur pantai saat air laut sedang surut.", ex2: "Kepiting kecil dan ikan gelodok mulai bermunculan di sela-sela akar bakau.", ex3: "Pesisir pantai kini kembali hijau dan menjadi tempat singgah burung bangau." },
+      { title: "Roti Kukus Pandan Bu Sari", cat: "Cerita Pendek", asi: "Bu Sari membuat roti kukus pandan untuk dijual di kantin sekolah setiap pagi.", m: "Adonan roti sempat bantat karena tutup panci kukusan tidak dilapisi kain serbet.", ba: "Bu Sari membungkus tutup panci dengan kain bersih agar uap air tidak menetes ke adonan.", ex1: "Aroma daun pandan asli tercium harum semerbak dari dapur sejak subuh.", ex2: "Roti kukus mekar lembut dan berwarna hijau alami tanpa pewarna buatan.", ex3: "Dagangan Bu Sari selalu habis terjual sebelum bel istirahat pertama berakhir." },
+      { title: "Bunglon & Dahan Pohon", cat: "Teks Sains", asi: "Seekor bunglon bertengger diam di atas cabang pohon ketapang di taman kota.", m: "Seekor ular pohon merayap perlahan mendekati cabang tempat bunglon berada.", ba: "Bunglon segera mengubah warna kulitnya menyerupai kulit kayu cokelat sehingga tidak terlihat oleh ular.", ex1: "Kedua mata bunglon dapat berputar ke arah berbeda secara bersamaan.", ex2: "Lidahnya yang panjang dan lengket siap menangkap belalang yang melintas.", ex3: "Kemampuan menyamarkan warna tubuh ini disebut mimikri." },
+      { title: "Peta Evakuasi Gempa", cat: "Teks IPA", asi: "Seluruh siswa SD Nusantara mengikuti simulasi kesiapsiagaan bencana gempa bumi.", m: "Banyak siswa sempat panik dan berlari berdesakan menuju pintu kelas saat sirene berbunyi.", ba: "Guru melatih siswa berlindung di bawah meja kokoh lalu berjalan tertib mengikuti jalur evakuasi ke lapangan.", ex1: "Tas sekolah diletakkan di atas kepala sebagai pelindung tambahan saat keluar ruangan.", ex2: "Tanda panah hijau arah titik kumpul terpasang jelas di setiap sudut lorong.", ex3: "Simulasi rutin ini membuat warga sekolah lebih tenang dan sigap." },
+      { title: "Lumba-Lumba di Teluk Kiluan", cat: "Cerita Alam", asi: "Kawanan lumba-lumba hidung botol berenang melompat-lompat di perairan Teluk Kiluan.", m: "Suara mesin perahu motor yang terlalu bising membuat lumba-lumba menjauh ke tengah laut.", ba: "Nelayan pemandu wisata mematikan mesin perahu dan mendayung perlahan agar lumba-lumba nyaman mendekat.", ex1: "Sirip punggung mereka tampak berkilau terkena sinar matahari pagi.", ex2: "Wisatawan dilarang membuang bungkus makanan ke laut demi menjaga kebersihan teluk.", ex3: "Lumba-lumba berkomunikasi menggunakan gelombang suara di bawah air." }
+    ];
+
+    function build100Stories() {
+      const pool = [];
+
+      // 1. Masukkan 12 cerita kurasi utama
+      CURATED_STORIES.forEach(item => {
+        pool.push({
+          rawTitle: item.rawTitle,
+          category: item.category,
+          paragraphs: item.paragraphs.map(p => ({
+            segments: p.segments.map(s => ({ text: s.text, role: s.role, extraStruck: false }))
+          }))
+        });
+      });
+
+      // 2. Bangun 88 cerita tambahan dari skenario tematik (4 putaran variasi 3-4 paragraf)
+      let genCount = 0;
+      let round = 0;
+      while (pool.length < 100) {
+        const base = GENERATED_SCENARIOS[genCount % GENERATED_SCENARIOS.length];
+        const hasFourParagraphs = (genCount + round) % 2 === 1;
+        const suffix = round === 0 ? "" : ` (Seri ${round + 1})`;
+
+        const coreParagraphs = [
+          {
+            segments: [
+              { text: base.asi, role: "asi", extraStruck: false },
+              { text: base.ex1, role: "extra", extraStruck: false }
+            ]
+          },
+          {
+            segments: [
+              { text: base.m, role: "m", extraStruck: false },
+              { text: base.ex2, role: "extra", extraStruck: false }
+            ]
+          },
+          {
+            segments: [
+              { text: base.ba, role: "ba", extraStruck: false },
+              { text: base.ex3, role: "extra", extraStruck: false }
+            ]
+          }
+        ];
+
+        if (hasFourParagraphs) {
+          coreParagraphs.push({
+            segments: [
+              { text: "Kejadian tersebut memberikan pelajaran berharga bagi semua yang terlibat.", role: "extra", extraStruck: false },
+              { text: "Mereka sepakat untuk terus menjaga semangat gotong royong dan ketelitian setiap hari.", role: "extra", extraStruck: false }
+            ]
+          });
+        }
+
+        // Acak posisi paragraf di dalam cerita agar ASI, M, BA tersebar acak
+        for (let i = coreParagraphs.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [coreParagraphs[i], coreParagraphs[j]] = [coreParagraphs[j], coreParagraphs[i]];
+        }
+
+        // Acak juga urutan segmen di tiap paragraf
+        coreParagraphs.forEach(p => {
+          if (Math.random() > 0.5) {
+            p.segments.reverse();
+          }
+        });
+
+        pool.push({
+          rawTitle: `${base.title}${suffix}`,
+          category: base.cat,
+          paragraphs: coreParagraphs
+        });
+
+        genCount++;
+        if (genCount % GENERATED_SCENARIOS.length === 0) {
+          round++;
+        }
+      }
+
+      // 3. Acak susunan ke-100 cerita saat aplikasi dimuat
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+
+      // 4. Beri nomor urut Misi 1..100 & keterangan jumlah paragraf aktual
+      return pool.map((st, idx) => ({
+        id: idx,
+        title: `${idx + 1}. ${st.rawTitle}`,
+        category: `${st.category} • ${st.paragraphs.length} Paragraf`,
+        paragraphs: st.paragraphs
+      }));
+    }
+
+    let STORIES = build100Stories();
+
+    // =========================================================
+    // 5. APP STATE & HIGHLIGHTING LOGIC
+    // =========================================================
+    let currentStoryIdx = 0;
+    let activeTool = "asi";
+    let totalScore = 0;
+    let isGameOver = false;
+
+    function getStoryCoreBlocks(story) {
+      const roles = ["asi", "m", "ba"];
+      return roles.map(role => {
+        let foundText = "";
+        story.paragraphs.forEach(p => {
+          p.segments.forEach(s => {
+            if (s.role === role) foundText = s.text;
+          });
+        });
+        return { role, text: foundText };
+      });
+    }
+
+    function shuffleBlocksNotSolved(blocks) {
+      const arr = blocks.map(b => ({ ...b }));
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      if (arr[0].role === "asi" && arr[1].role === "m" && arr[2].role === "ba") {
+        [arr[0], arr[1]] = [arr[1], arr[0]];
+      }
+      return arr;
+    }
+
+    function createInitialStoryState() {
+      return STORIES.map(story => ({
+        found: { asi: null, m: null, ba: null },
+        rewardedAllThree: false,
+        dndBlocks: shuffleBlocksNotSolved(getStoryCoreBlocks(story)),
+        selectedBlockIdx: null,
+        dndSolved: false,
+        dndFailed: false,
+        dndChecked: false,
+        timeLeft: 60
+      }));
+    }
+
+    let storyState = createInitialStoryState();
+    let draggedBlockIdx = null;
+    let touchDragIdx = null;
+    let touchDragGhost = null;
+    let dndTimerInterval = null;
+    let autoAdvanceTimeout = null;
+
+    function triggerGameOver() {
+      if (isGameOver) return;
+      isGameOver = true;
+      stopStoryReading();
+      stopDndTimer();
+
+      const modal = document.getElementById("gameOverModal");
+      const scoreText = document.getElementById("gameOverScoreText");
+      if (scoreText) scoreText.textContent = `Skor Akhir: ${totalScore} Poin`;
+      if (modal) modal.classList.remove("hidden");
+
+      playSound("wrong");
+      speakCustomTts(`Permainan berakhir! Poin kamu minus ${Math.abs(totalScore)}. Silakan mulai permainan baru.`);
+    }
+
+    function restartWholeGame() {
+      initAudio();
+      isGameOver = false;
+      totalScore = 0;
+      const scoreEl = document.getElementById("totalScore");
+      const scoreWrap = scoreEl ? scoreEl.parentElement : null;
+      if (scoreEl) scoreEl.textContent = "0 Poin";
+      if (scoreWrap) {
+        scoreWrap.className = "bg-amber-100 border border-amber-300 px-3 py-1.5 rounded-xl flex items-center gap-1.5 text-amber-800 font-bold text-xs sm:text-sm";
+      }
+
+      const modal = document.getElementById("gameOverModal");
+      if (modal) modal.classList.add("hidden");
+
+      STORIES = build100Stories();
+      storyState = createInitialStoryState();
+      selectTool("asi");
+      loadStory(0, false);
+
+      playSound("fanfare");
+      showNotification(
+        "Permainan Baru Dimulai!",
+        "Poin kembali 0. Hati-hati jangan sampai poin minus ya!",
+        "info",
+        "🚀",
+        "Permainan baru dimulai! Ayo temukan inti cerita A S I, M, dan B A!"
+      );
+    }
+
+    function addScore(points) {
+      totalScore = totalScore + points;
+      const scoreEl = document.getElementById("totalScore");
+      const scoreWrap = scoreEl ? scoreEl.parentElement : null;
+      if (scoreEl) scoreEl.textContent = `${totalScore} Poin`;
+      if (scoreWrap) {
+        scoreWrap.className = totalScore < 0
+          ? "bg-rose-100 border-2 border-rose-400 px-3 py-1.5 rounded-xl flex items-center gap-1.5 text-rose-800 font-extrabold text-xs sm:text-sm animate-pulse"
+          : "bg-amber-100 border border-amber-300 px-3 py-1.5 rounded-xl flex items-center gap-1.5 text-amber-800 font-bold text-xs sm:text-sm";
+      }
+
+      if (totalScore < 0) {
+        triggerGameOver();
+      }
+    }
+
+    function selectTool(tool) {
+      activeTool = tool;
+      const styles = {
+        asi: "tool-btn ring-2 ring-amber-500 bg-amber-100 text-amber-950 font-bold py-2.5 px-3 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-1.5 transition cursor-pointer",
+        m: "tool-btn ring-2 ring-sky-500 bg-sky-100 text-sky-950 font-bold py-2.5 px-3 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-1.5 transition cursor-pointer",
+        ba: "tool-btn ring-2 ring-emerald-500 bg-emerald-100 text-emerald-950 font-bold py-2.5 px-3 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-1.5 transition cursor-pointer"
+      };
+      const baseClass = "tool-btn bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 font-bold py-2.5 px-3 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-1.5 transition cursor-pointer";
+
+      ["asi", "m", "ba"].forEach(t => {
+        const btn = document.getElementById(`btn-${t}`);
+        if (btn) btn.className = t === tool ? styles[t] : baseClass;
+      });
+    }
+
+    function showHighlightBanner(msg, type) {
+      const fb = document.getElementById("highlightFeedback");
+      if (!fb) return;
+      const cls = type === "success"
+        ? "bg-emerald-50 border border-emerald-300 text-emerald-900 rounded-xl p-3.5 text-sm font-bold flex items-center gap-2.5 animate-pop"
+        : "bg-rose-50 border border-rose-300 text-rose-900 rounded-xl p-3.5 text-sm font-bold flex items-center gap-2.5 animate-pop";
+      fb.className = cls;
+      fb.innerHTML = `<span>${type === "success" ? "✅" : "⚠️"}</span><span>${msg}</span>`;
+      if (highlightFeedbackTimer) clearTimeout(highlightFeedbackTimer);
+      highlightFeedbackTimer = setTimeout(() => {
+        fb.classList.add("hidden");
+      }, 800);
+    }
+
+    function renderTabs() {
+      const tabsEl = document.getElementById("storyTabs");
+      if (!tabsEl) return;
+      tabsEl.innerHTML = "";
+
+      STORIES.forEach((story, idx) => {
+        const st = storyState[idx];
+        const isActive = idx === currentStoryIdx;
+        const isLocked = st && st.dndSolved;
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.disabled = isLocked;
+        btn.onclick = () => {
+          if (isLocked || isGameOver) return;
+          initAudio();
+          loadStory(idx, true);
+        };
+
+        let cls = "text-left px-3 py-2 rounded-xl text-xs font-bold transition truncate flex items-center justify-between gap-1.5 ";
+        if (isLocked) {
+          cls += "bg-emerald-100/80 border border-emerald-300 text-emerald-800 opacity-75 cursor-not-allowed";
+        } else if (isActive) {
+          cls += "bg-sky-600 text-white shadow-sm ring-2 ring-sky-300 cursor-pointer";
+        } else {
+          cls += "bg-white hover:bg-sky-50 border border-slate-200 text-slate-700 cursor-pointer";
+        }
+
+        btn.className = cls;
+        btn.title = isLocked ? `${story.title} (Selesai & Terkunci)` : story.title;
+        btn.innerHTML = `
+          <span class="truncate">${story.title}</span>
+          ${isLocked ? '<span class="shrink-0">🔒</span>' : ""}
+        `;
+        tabsEl.appendChild(btn);
+      });
+    }
+
+    function renderPassage() {
+      const story = STORIES[currentStoryIdx];
+      const state = storyState[currentStoryIdx];
+      const container = document.getElementById("passageContainer");
+      if (!story || !container) return;
+
+      container.innerHTML = "";
+      story.paragraphs.forEach((para, pIdx) => {
+        const pEl = document.createElement("p");
+        pEl.className = "text-left indent-6 sm:indent-8 leading-relaxed";
+
+        para.segments.forEach((seg, sIdx) => {
+          const span = document.createElement("span");
+          span.id = `seg-${pIdx}-${sIdx}`;
+          span.textContent = seg.text + " ";
+
+          let segClass = "seg-btn ";
+          if (state.found[seg.role] === seg.text) {
+            segClass += `hl-${seg.role} font-bold `;
+          } else if (seg.extraStruck) {
+            segClass += "hl-extra ";
+          }
+          if (state.dndSolved) {
+            segClass += "cursor-default ";
+          }
+
+          span.className = segClass.trim();
+          span.onclick = () => handleSegmentClick(pIdx, sIdx);
+          pEl.appendChild(span);
+        });
+
+        container.appendChild(pEl);
+      });
+    }
+
+    function updateAsimbaMap() {
+      const state = storyState[currentStoryIdx];
+      if (!state) return;
+
+      let count = 0;
+      ["asi", "m", "ba"].forEach(role => {
+        const el = document.getElementById(`found-${role}`);
+        if (!el) return;
+        if (state.found[role]) {
+          count++;
+          el.textContent = state.found[role];
+          el.className = "text-slate-800 font-bold not-italic";
+        } else {
+          el.textContent = "Belum distabilo...";
+          el.className = "text-slate-400 italic";
+        }
+      });
+
+      const counterEl = document.getElementById("foundCounter");
+      if (counterEl) {
+        counterEl.textContent = `${count} / 3 Ditemukan`;
+        counterEl.className = count === 3
+          ? "text-xs font-extrabold bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full"
+          : "text-xs font-extrabold bg-slate-200 text-slate-700 px-2.5 py-0.5 rounded-full";
+      }
+    }
+
+    function handleSegmentClick(pIdx, sIdx) {
+      initAudio();
+      if (isGameOver) return;
+      const story = STORIES[currentStoryIdx];
+      const state = storyState[currentStoryIdx];
+      if (state.dndSolved) return;
+      const seg = story.paragraphs[pIdx].segments[sIdx];
+
+      if (seg.role === activeTool) {
+        if (state.found[activeTool] === seg.text) return;
+
+        state.found[activeTool] = seg.text;
+        addScore(10);
+        playSound("correct");
+        renderPassage();
+        updateAsimbaMap();
+
+        const labels = {
+          asi: "ASI (Apa & Siapa)",
+          m: "M (Mengapa)",
+          ba: "BA (Bagaimana Akhirnya)"
+        };
+
+        // Otomatis gerakkan pilihan stabilo berurutan: ASI -> M -> BA
+        const order = ["asi", "m", "ba"];
+        const nextTool = order.find(r => !state.found[r]);
+        if (nextTool) {
+          selectTool(nextTool);
+        }
+
+        if (state.found.asi && state.found.m && state.found.ba && !state.rewardedAllThree) {
+          state.rewardedAllThree = true;
+          addScore(15);
+          playSound("fanfare");
+          showHighlightBanner("Hebat! Ketiga inti cerita ASI, M, dan BA lengkap! (+25 Poin)", "success");
+          showNotification(
+            "3 Inti Lengkap! (+25 Poin)",
+            "Sekarang susun balok teks di Langkah 2!",
+            "celebrate",
+            "🎉",
+            "Mantap! Ketiga inti cerita lengkap, poin bertambah 15!"
+          );
+        } else {
+          showHighlightBanner(`Tepat sekali! Bagian ${labels[seg.role]} ditemukan (+10 Poin).`, "success");
+          showNotification(
+            "Jawaban Benar! (+10 Poin)",
+            `Berhasil menstabilo ${labels[seg.role]}.`,
+            "success",
+            "✅",
+            "Hebat! Jawabanmu benar, poin bertambah 10!"
+          );
+        }
+      } else {
+        if (seg.role === "extra") {
+          seg.extraStruck = true;
+          renderPassage();
+        }
+        addScore(-10);
+        if (isGameOver) return;
+
+        playSound("wrong");
+        const reason = seg.role === "extra"
+          ? "Kalimat itu hanya detail pelengkap, bukan inti cerita (-10 Poin)."
+          : `Kalimat itu bukan bagian stabilo ${activeTool.toUpperCase()} (-10 Poin).`;
+        showHighlightBanner(reason, "warning");
+        showNotification("Kurang Tepat! (-10 Poin)", reason, "warning", "❌", "wrong");
+      }
+    }
+
+    function resetCurrentStory() {
+      initAudio();
+      if (isGameOver) return;
+      const story = STORIES[currentStoryIdx];
+      const state = storyState[currentStoryIdx];
+      if (state.dndSolved) return;
+
+      state.found = { asi: null, m: null, ba: null };
+      state.rewardedAllThree = false;
+      story.paragraphs.forEach(p => {
+        p.segments.forEach(s => { s.extraStruck = false; });
+      });
+
+      selectTool("asi");
+      renderPassage();
+      updateAsimbaMap();
+      playSound("select");
+      showNotification("Stabilo Diulang", "Silakan tandai ulang inti cerita ASI, M, dan BA.", "info", "🔄");
+    }
+
+    // =========================================================
+    // 6. STEP 2: COLORLESS DRAG & DROP + 60s TIMER
+    // =========================================================
+    function stopDndTimer() {
+      if (dndTimerInterval) {
+        clearInterval(dndTimerInterval);
+        dndTimerInterval = null;
+      }
+      if (autoAdvanceTimeout) {
+        clearTimeout(autoAdvanceTimeout);
+        autoAdvanceTimeout = null;
+      }
+    }
+
+    function updateTimerDisplays() {
+      const state = storyState[currentStoryIdx];
+      const sec = state ? state.timeLeft : 60;
+      const isUrgent = sec <= 10 && sec > 0 && state && !state.dndSolved;
+
+      const topBadge = document.getElementById("topTimerBadge");
+      const topDisp = document.getElementById("topTimerDisplay");
+      const stepBadge = document.getElementById("timerBadge");
+      const stepDisp = document.getElementById("dndTimerDisplay");
+
+      if (topDisp) {
+        topDisp.textContent = `${sec}s`;
+        topDisp.className = isUrgent ? "timer-urgent-overflow" : "inline-block";
+      }
+      if (topBadge) {
+        topBadge.className = isUrgent
+          ? "relative overflow-visible bg-rose-100 border-2 border-rose-500 text-rose-700 font-display font-bold px-3 py-1.5 rounded-xl flex items-center gap-1.5 text-xs sm:text-sm shadow-md"
+          : "relative overflow-visible bg-amber-100 border-2 border-amber-400 text-amber-950 font-display font-bold px-3 py-1.5 rounded-xl flex items-center gap-1.5 text-xs sm:text-sm shadow-sm";
+      }
+
+      if (stepDisp) {
+        stepDisp.textContent = `${sec} detik`;
+        stepDisp.className = isUrgent ? "timer-urgent-overflow" : "inline-block";
+      }
+      if (stepBadge) {
+        stepBadge.className = isUrgent
+          ? "relative overflow-visible bg-rose-100 border-2 border-rose-500 text-rose-700 font-display font-bold px-3.5 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-1.5 shadow-md"
+          : "relative overflow-visible bg-amber-100 border border-amber-300 text-amber-900 font-display font-bold px-3.5 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-1.5 shadow-sm";
+      }
+    }
+
+    function startDndTimer() {
+      stopDndTimer();
+      updateTimerDisplays();
+      const state = storyState[currentStoryIdx];
+      if (!state || state.dndSolved || state.dndFailed || isGameOver) return;
+
+      dndTimerInterval = setInterval(() => {
+        const st = storyState[currentStoryIdx];
+        if (!st || st.dndSolved || st.dndFailed || isGameOver) {
+          stopDndTimer();
+          return;
+        }
+        st.timeLeft = Math.max(0, st.timeLeft - 1);
+        updateTimerDisplays();
+
+        if (st.timeLeft <= 0) {
+          stopDndTimer();
+          st.dndFailed = true;
+          renderDndPuzzle();
+          playSound("wrong");
+          const fb = document.getElementById("dndFeedback");
+          if (fb) {
+            fb.className = "rounded-2xl p-4 border-2 border-rose-300 bg-rose-50 text-rose-900 space-y-2 animate-pop";
+            fb.innerHTML = `
+              <p class="font-bold text-sm sm:text-base">⏰ Waktu 60 Detik Habis! Misi Gagal.</p>
+              <p class="text-xs sm:text-sm">Tekan tombol <strong>Ulangi Misi</strong> untuk mencoba menyusun kembali (poin akan dikurangi 20).</p>
+            `;
+          }
+          showNotification("Waktu Habis!", "Misi gagal karena waktu 60 detik telah habis.", "warning", "⏰", "Waktu habis! Misi gagal.");
+        }
+      }, 1000);
+    }
+
+    function swapDndBlocks(idxA, idxB) {
+      const state = storyState[currentStoryIdx];
+      if (!state || state.dndSolved || state.dndFailed || isGameOver) return;
+      if (idxA === idxB || idxA < 0 || idxB < 0 || idxA > 2 || idxB > 2) return;
+
+      const temp = state.dndBlocks[idxA];
+      state.dndBlocks[idxA] = state.dndBlocks[idxB];
+      state.dndBlocks[idxB] = temp;
+      state.selectedBlockIdx = null;
+      state.dndChecked = false;
+      playSound("select");
+      renderDndPuzzle();
+    }
+
+    function renderDndPuzzle() {
+      const state = storyState[currentStoryIdx];
+      const rowEl = document.getElementById("dndSingleRow");
+      if (!state || !rowEl) return;
+
+      const slotNames = ["1. ASI (Apa/Siapa)", "2. M (Mengapa)", "3. BA (Bagaimana Akhirnya)"];
+      const expectedRoles = ["asi", "m", "ba"];
+
+      rowEl.innerHTML = "";
+      state.dndBlocks.forEach((block, idx) => {
+        const isCorrectPos = block.role === expectedRoles[idx];
+        const isSelected = state.selectedBlockIdx === idx;
+
+        const card = document.createElement("div");
+        card.dataset.slotIdx = String(idx);
+        card.draggable = !state.dndSolved && !state.dndFailed;
+
+        let cardCls = "dnd-block rounded-2xl p-4 border-2 flex flex-col justify-between gap-3 bg-white shadow-sm ";
+        if (state.dndSolved) {
+          cardCls += "border-emerald-400 bg-emerald-50/70 cursor-default";
+        } else if (state.dndFailed) {
+          cardCls += "border-rose-300 bg-rose-50/50 opacity-80 cursor-default";
+        } else if (state.dndChecked) {
+          cardCls += isCorrectPos
+            ? "border-emerald-400 bg-emerald-50/40 cursor-grab"
+            : "border-rose-400 bg-rose-50/40 cursor-grab";
+        } else if (isSelected) {
+          cardCls += "border-indigo-600 bg-indigo-50 ring-2 ring-indigo-300 cursor-pointer";
+        } else {
+          cardCls += "border-slate-300 hover:border-indigo-400 cursor-grab";
+        }
+        card.className = cardCls;
+
+        let statusBadge = "";
+        if (state.dndSolved || state.dndChecked) {
+          statusBadge = isCorrectPos
+            ? `<span class="text-[11px] font-extrabold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full">✓ Tepat</span>`
+            : `<span class="text-[11px] font-extrabold text-rose-700 bg-rose-100 px-2 py-0.5 rounded-full">✕ Tertukar</span>`;
+        }
+
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2 border-b border-slate-100 pb-2">
+            <span class="text-xs font-extrabold text-slate-600">${slotNames[idx]}</span>
+            ${statusBadge || '<span class="text-xs text-slate-400 font-bold">⠿ Seret</span>'}
+          </div>
+          <p class="text-xs sm:text-sm font-semibold text-slate-800 leading-relaxed text-left">${block.text}</p>
+          <div class="flex items-center justify-between gap-1 pt-1">
+            <button type="button" data-move="left" ${idx === 0 || state.dndSolved || state.dndFailed ? "disabled" : ""}
+              class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-100 text-slate-700 disabled:opacity-30 cursor-pointer">
+              ◀ Geser
+            </button>
+            <span class="text-[11px] text-slate-400 font-semibold">Posisi #${idx + 1}</span>
+            <button type="button" data-move="right" ${idx === 2 || state.dndSolved || state.dndFailed ? "disabled" : ""}
+              class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-100 text-slate-700 disabled:opacity-30 cursor-pointer">
+              Geser ▶
+            </button>
+          </div>
+        `;
+
+        // Tombol geser kiri / kanan untuk akses mudah di semua perangkat
+        const leftBtn = card.querySelector('[data-move="left"]');
+        const rightBtn = card.querySelector('[data-move="right"]');
+        if (leftBtn) {
+          leftBtn.onclick = e => {
+            e.stopPropagation();
+            swapDndBlocks(idx, idx - 1);
+          };
+        }
+        if (rightBtn) {
+          rightBtn.onclick = e => {
+            e.stopPropagation();
+            swapDndBlocks(idx, idx + 1);
+          };
+        }
+
+        // Ketuk untuk menukar 2 balok
+        card.onclick = () => {
+          if (state.dndSolved || state.dndFailed || isGameOver) return;
+          if (state.selectedBlockIdx === null) {
+            state.selectedBlockIdx = idx;
+            playSound("select");
+            renderDndPuzzle();
+          } else if (state.selectedBlockIdx === idx) {
+            state.selectedBlockIdx = null;
+            renderDndPuzzle();
+          } else {
+            swapDndBlocks(state.selectedBlockIdx, idx);
+          }
+        };
+
+        // Desktop HTML5 Drag & Drop
+        card.addEventListener("dragstart", e => {
+          if (state.dndSolved || state.dndFailed) {
+            e.preventDefault();
+            return;
+          }
+          draggedBlockIdx = idx;
+          card.classList.add("dnd-dragging");
+          if (e.dataTransfer) {
+            e.dataTransfer.effectAllowed = "move";
+            e.dataTransfer.setData("text/plain", String(idx));
+          }
+        });
+        card.addEventListener("dragend", () => {
+          draggedBlockIdx = null;
+          card.classList.remove("dnd-dragging");
+          document.querySelectorAll(".dnd-slot-over").forEach(el => el.classList.remove("dnd-slot-over"));
+        });
+        card.addEventListener("dragover", e => {
+          e.preventDefault();
+          if (draggedBlockIdx !== null && draggedBlockIdx !== idx) {
+            card.classList.add("dnd-slot-over");
+          }
+        });
+        card.addEventListener("dragleave", () => {
+          card.classList.remove("dnd-slot-over");
+        });
+        card.addEventListener("drop", e => {
+          e.preventDefault();
+          card.classList.remove("dnd-slot-over");
+          const fromIdx = draggedBlockIdx !== null
+            ? draggedBlockIdx
+            : parseInt(e.dataTransfer ? e.dataTransfer.getData("text/plain") : "-1", 10);
+          if (!isNaN(fromIdx) && fromIdx >= 0 && fromIdx !== idx) {
+            swapDndBlocks(fromIdx, idx);
+          }
+        });
+
+        // Mobile / Tablet Touch Drag & Drop
+        card.addEventListener("touchstart", e => {
+          if (state.dndSolved || state.dndFailed || e.target.closest("button")) return;
+          const touch = e.touches[0];
+          touchDragIdx = idx;
+          card.classList.add("dnd-dragging");
+
+          if (touchDragGhost) touchDragGhost.remove();
+          touchDragGhost = card.cloneNode(true);
+          touchDragGhost.style.position = "fixed";
+          touchDragGhost.style.width = `${card.offsetWidth}px`;
+          touchDragGhost.style.left = `${touch.clientX - card.offsetWidth / 2}px`;
+          touchDragGhost.style.top = `${touch.clientY - 30}px`;
+          touchDragGhost.style.zIndex = "9999";
+          touchDragGhost.style.opacity = "0.85";
+          touchDragGhost.style.pointerEvents = "none";
+          touchDragGhost.style.boxShadow = "0 14px 30px rgba(79,70,229,0.28)";
+          document.body.appendChild(touchDragGhost);
+        }, { passive: true });
+
+        card.addEventListener("touchmove", e => {
+          if (touchDragIdx === null || !touchDragGhost) return;
+          e.preventDefault();
+          const touch = e.touches[0];
+          touchDragGhost.style.left = `${touch.clientX - touchDragGhost.offsetWidth / 2}px`;
+          touchDragGhost.style.top = `${touch.clientY - 30}px`;
+
+          document.querySelectorAll("#dndSingleRow [data-slot-idx]").forEach(el => {
+            el.classList.remove("dnd-slot-over");
+            const r = el.getBoundingClientRect();
+            if (touch.clientX >= r.left && touch.clientX <= r.right && touch.clientY >= r.top && touch.clientY <= r.bottom) {
+              if (Number(el.dataset.slotIdx) !== touchDragIdx) {
+                el.classList.add("dnd-slot-over");
+              }
+            }
+          });
+        }, { passive: false });
+
+        card.addEventListener("touchend", e => {
+          if (touchDragIdx === null) return;
+          const fromIdx = touchDragIdx;
+          touchDragIdx = null;
+          card.classList.remove("dnd-dragging");
+          if (touchDragGhost) {
+            touchDragGhost.remove();
+            touchDragGhost = null;
+          }
+          document.querySelectorAll(".dnd-slot-over").forEach(el => el.classList.remove("dnd-slot-over"));
+
+          const touch = e.changedTouches[0];
+          let targetIdx = -1;
+          document.querySelectorAll("#dndSingleRow [data-slot-idx]").forEach(el => {
+            const r = el.getBoundingClientRect();
+            if (touch.clientX >= r.left && touch.clientX <= r.right && touch.clientY >= r.top && touch.clientY <= r.bottom) {
+              targetIdx = Number(el.dataset.slotIdx);
+            }
+          });
+          if (targetIdx >= 0 && targetIdx !== fromIdx) {
+            swapDndBlocks(fromIdx, targetIdx);
+          }
+        });
+
+        rowEl.appendChild(card);
+      });
+
+      // Kunci tombol kontrol jika soal sudah selesai dijawab
+      const checkBtn = document.getElementById("checkDndBtn");
+      const resetDndBtn = document.getElementById("resetDndBtn");
+      const resetHlBtn = document.getElementById("resetHighlightBtn");
+
+      if (checkBtn) {
+        checkBtn.disabled = state.dndSolved || state.dndFailed;
+        checkBtn.className = (state.dndSolved || state.dndFailed)
+          ? "bg-slate-300 text-slate-500 font-display font-bold px-6 py-3.5 rounded-2xl flex items-center gap-2.5 text-sm sm:text-base cursor-not-allowed"
+          : "btn-glow-pulse bg-gradient-to-r from-indigo-600 via-blue-600 to-indigo-700 hover:from-indigo-700 hover:to-blue-700 text-white font-display font-bold px-6 py-3.5 rounded-2xl transition flex items-center gap-2.5 text-sm sm:text-base cursor-pointer";
+      }
+      if (resetDndBtn) {
+        resetDndBtn.disabled = state.dndSolved;
+        resetDndBtn.className = state.dndSolved
+          ? "text-xs font-bold text-slate-400 bg-slate-100 px-3 py-2 rounded-xl opacity-50 cursor-not-allowed"
+          : "text-xs font-bold text-slate-600 hover:text-indigo-700 bg-slate-100 hover:bg-indigo-50 px-3 py-2 rounded-xl transition cursor-pointer";
+      }
+      if (resetHlBtn) {
+        resetHlBtn.disabled = state.dndSolved;
+        resetHlBtn.className = state.dndSolved
+          ? "text-xs font-bold text-slate-400 bg-slate-100 px-3 py-2 rounded-xl opacity-50 cursor-not-allowed"
+          : "text-xs font-bold text-slate-500 hover:text-rose-600 bg-slate-100 hover:bg-rose-50 px-3 py-2 rounded-xl transition cursor-pointer";
+      }
+    }
+
+    function checkDndOrder() {
+      initAudio();
+      if (isGameOver) return;
+      const state = storyState[currentStoryIdx];
+      if (state.dndSolved || state.dndFailed) return;
+
+      const expectedRoles = ["asi", "m", "ba"];
+      const isAllCorrect = state.dndBlocks.every((b, idx) => b.role === expectedRoles[idx]);
+      state.dndChecked = true;
+
+      const fb = document.getElementById("dndFeedback");
+      if (isAllCorrect) {
+        stopDndTimer();
+        state.dndSolved = true;
+        addScore(20);
+        playSound("fanfare");
+        renderTabs();
+        renderPassage();
+        renderDndPuzzle();
+        updateTimerDisplays();
+
+        const nextIdx = storyState.findIndex((st, idx) => idx > currentStoryIdx && !st.dndSolved);
+        const fallbackIdx = nextIdx !== -1 ? nextIdx : storyState.findIndex(st => !st.dndSolved);
+
+        if (fb) {
+          fb.className = "rounded-2xl p-4 border-2 border-emerald-400 bg-emerald-50 text-emerald-950 space-y-1.5 animate-pop";
+          fb.innerHTML = `
+            <p class="font-bold text-sm sm:text-base">🎉 Luar Biasa! Susunan ASI → M → BA Benar! (+20 Poin)</p>
+            <p class="text-xs sm:text-sm">${fallbackIdx !== -1 ? "Misi ini terkunci selesai. Otomatis menuju misi berikutnya..." : "Selamat! Semua 100 misi bacaan telah selesai!"}</p>
+          `;
+        }
+
+        showNotification(
+          "Susunan Benar! (+20 Poin)",
+          "Otomatis melanjutkan ke misi berikutnya...",
+          "celebrate",
+          "🏆",
+          "Luar biasa! Susunan A S I, M, B A benar!"
+        );
+
+        if (fallbackIdx !== -1) {
+          autoAdvanceTimeout = setTimeout(() => {
+            if (!isGameOver) loadStory(fallbackIdx, true);
+          }, 2600);
+        }
+      } else {
+        stopDndTimer();
+        state.dndFailed = true;
+        renderDndPuzzle();
+        playSound("wrong");
+
+        if (fb) {
+          fb.className = "rounded-2xl p-4 border-2 border-rose-300 bg-rose-50 text-rose-900 space-y-1.5 animate-pop";
+          fb.innerHTML = `
+            <p class="font-bold text-sm sm:text-base">❌ Susunan Belum Tepat! Misi Gagal.</p>
+            <p class="text-xs sm:text-sm">Perhatikan tanda <strong>✓ Tepat</strong> dan <strong>✕ Tertukar</strong> di atas, lalu tekan <strong>Ulangi Misi</strong> (-20 Poin).</p>
+          `;
+        }
+        showNotification("Misi Gagal!", "Urutan ASI → M → BA belum tepat.", "warning", "❌", "Susunan belum tepat! Misi gagal.");
+      }
+    }
+
+    function resetDndPuzzle() {
+      initAudio();
+      if (isGameOver) return;
+      const story = STORIES[currentStoryIdx];
+      const state = storyState[currentStoryIdx];
+      if (state.dndSolved) return;
+
+      stopDndTimer();
+      state.dndBlocks = shuffleBlocksNotSolved(getStoryCoreBlocks(story));
+      state.selectedBlockIdx = null;
+      state.dndSolved = false;
+      state.dndFailed = false;
+      state.dndChecked = false;
+      state.timeLeft = 60;
+
+      addScore(-20);
+      if (isGameOver) return;
+
+      const fb = document.getElementById("dndFeedback");
+      if (fb) fb.classList.add("hidden");
+
+      renderDndPuzzle();
+      startDndTimer();
+      playSound("wrong");
+      showNotification(
+        "Misi Diulang (-20 Poin)",
+        "Susunan balok diacak kembali dan waktu dimulai dari 60 detik.",
+        "warning",
+        "🔄",
+        "Misi diulang! Poin dikurangi 20."
+      );
+    }
+
+    function loadStory(idx, announceStart) {
+      if (idx < 0 || idx >= STORIES.length) return;
+      stopStoryReading();
+      stopDndTimer();
+
+      currentStoryIdx = idx;
+      const story = STORIES[idx];
+      const state = storyState[idx];
+
+      const titleEl = document.getElementById("storyTitle");
+      const metaEl = document.getElementById("storyMeta");
+      const counterEl = document.getElementById("storyCounterBadge");
+      const headerLabel = document.getElementById("passageHeaderLabel");
+      const hlFb = document.getElementById("highlightFeedback");
+      const dndFb = document.getElementById("dndFeedback");
+
+      if (titleEl) titleEl.textContent = story.title;
+      if (metaEl) metaEl.textContent = story.category;
+      if (counterEl) counterEl.textContent = `Misi ${idx + 1} / ${STORIES.length}`;
+      if (headerLabel) headerLabel.innerHTML = `<span>📖</span> Teks Bacaan (${story.paragraphs.length} Paragraf)`;
+      if (hlFb) hlFb.classList.add("hidden");
+      if (dndFb) dndFb.classList.add("hidden");
+
+      // Pilih otomatis stabilo pertama yang belum ditemukan
+      const nextTool = ["asi", "m", "ba"].find(r => !state.found[r]) || "asi";
+      selectTool(nextTool);
+
+      renderTabs();
+      renderPassage();
+      updateAsimbaMap();
+      renderDndPuzzle();
+      startDndTimer();
+
+      if (announceStart) {
+        playSound("select");
+        showNotification(
+          `Misi ${idx + 1} Dimulai!`,
+          "Temukan ASI, M, dan BA lalu susun balok rangkuman.",
+          "info",
+          "🧭",
+          `Misi ${idx + 1} dimulai!`
+        );
+      }
+    }
+
+    function shuffleAndReloadAllStories() {
+      initAudio();
+      if (isGameOver) return;
+      STORIES = build100Stories();
+      storyState = createInitialStoryState();
+      loadStory(0, false);
+      playSound("fanfare");
+      showNotification(
+        "100 Cerita Diacak Ulang!",
+        "Seluruh urutan bacaan dan paragraf telah diacak baru.",
+        "info",
+        "🔀",
+        "Cerita berhasil diacak ulang! Kuis dimulai!"
+      );
+    }
+
+    function toggleGuideModal(show) {
+      const modal = document.getElementById("guideModal");
+      if (!modal) return;
+      if (show) modal.classList.remove("hidden");
+      else modal.classList.add("hidden");
+    }
+
+    function initApp() {
+      selectTool("asi");
+      loadStory(0, false);
+
+      // Aktifkan audio & ucapkan pembuka kuis pada interaksi pertama pengguna
+      const unlockOnce = () => {
+        initAudio();
+        speakCustomTts("Kuis dimulai! Ayo temukan inti cerita A S I, M, dan B A!");
+        document.removeEventListener("pointerdown", unlockOnce);
+        document.removeEventListener("keydown", unlockOnce);
+      };
+      document.addEventListener("pointerdown", unlockOnce, { once: true });
+      document.addEventListener("keydown", unlockOnce, { once: true });
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>
