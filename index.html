@@ -270,9 +270,9 @@
           <h2 id="storyTitle" class="text-xl sm:text-2xl font-bold text-slate-800">Judul Bacaan</h2>
           <p id="storyMeta" class="text-xs sm:text-sm text-slate-500 font-semibold mt-0.5">Kategori bacaan • 3-4 Paragraf</p>
         </div>
-        <button type="button" id="resetHighlightBtn" onclick="resetCurrentStory()" class="text-xs font-bold text-slate-500 hover:text-rose-600 bg-slate-100 hover:bg-rose-50 px-3 py-2 rounded-xl transition cursor-pointer">
-          🔄 Ulangi Stabilo
-        </button>
+        <span id="missionLockedBadge" class="hidden text-xs font-extrabold text-emerald-800 bg-emerald-100 border border-emerald-300 px-3 py-1.5 rounded-xl">
+          🔒 Misi Selesai &amp; Terkunci
+        </span>
       </div>
 
       <!-- Highlighter Tool Palette -->
@@ -453,6 +453,7 @@
     let storyKeepAliveTimer = null;
     let forceFallbackForStory = false;
     let sharedStoryAudio = null;
+    let preloadAudioPool = [];
     const MISSION_DURATION_SECONDS = 120;
 
     function initAudio() {
@@ -598,6 +599,25 @@
       if (toast) toast.classList.add("hidden");
     }
 
+    function buildTtsUrl(text) {
+      const encoded = encodeURIComponent(text.slice(0, 200));
+      return `https://translate.google.com/translate_tts?ie=UTF-8&tl=id&client=tw-ob&q=${encoded}`;
+    }
+
+    function preloadTtsAudio(text) {
+      try {
+        if (!text) return;
+        const url = buildTtsUrl(text);
+        const pre = new Audio();
+        pre.preload = "auto";
+        pre.src = url;
+        preloadAudioPool.push(pre);
+        if (preloadAudioPool.length > 6) {
+          preloadAudioPool.shift();
+        }
+      } catch (e) {}
+    }
+
     function playFallbackAudioTts(text, onEndCallback, preloadedAudio = null) {
       try {
         if (!sharedStoryAudio) {
@@ -608,21 +628,18 @@
           fallbackTtsAudio.onerror = null;
           fallbackTtsAudio.pause();
         }
-        const encoded = encodeURIComponent(text.slice(0, 200));
-        const url = `https://translate.google.com/translate_tts?ie=UTF-8&tl=id&client=tw-ob&q=${encoded}`;
+        const url = buildTtsUrl(text);
         const audio = sharedStoryAudio;
         audio.onended = null;
         audio.onerror = null;
         audio.ontimeupdate = null;
         audio.pause();
         audio.src = url;
-        audio.load();
         fallbackTtsAudio = audio;
 
         let done = false;
         let safetyTimer = null;
         let stallWatchdog = null;
-        let lastTime = 0;
         let startedPlaying = false;
 
         const finish = () => {
@@ -637,12 +654,14 @@
         };
 
         const words = text.trim().split(/\s+/).length;
-        safetyTimer = setTimeout(finish, Math.max(4500, words * 800 + 2500));
+        safetyTimer = setTimeout(finish, Math.max(4000, words * 700 + 2000));
 
         audio.ontimeupdate = () => {
-          if (audio.currentTime > 0.05) {
+          if (audio.currentTime > 0.04) {
             startedPlaying = true;
-            lastTime = audio.currentTime;
+          }
+          if (startedPlaying && !audio.paused && audio.duration && isFinite(audio.duration) && audio.currentTime >= audio.duration - 0.18) {
+            finish();
           }
         };
 
@@ -653,20 +672,20 @@
           }
           if (audio.ended) {
             finish();
-          } else if (startedPlaying && !audio.paused && audio.duration && audio.currentTime >= audio.duration - 0.15) {
+          } else if (startedPlaying && !audio.paused && audio.duration && isFinite(audio.duration) && audio.currentTime >= audio.duration - 0.18) {
             finish();
           }
-        }, 250);
+        }, 80);
 
         audio.onended = finish;
         audio.onerror = () => {
-          setTimeout(finish, Math.max(2000, words * 450));
+          setTimeout(finish, 300);
         };
 
         const playPromise = audio.play();
         if (playPromise && typeof playPromise.catch === "function") {
           playPromise.catch(() => {
-            setTimeout(finish, Math.max(2200, words * 480));
+            setTimeout(finish, 350);
           });
         }
       } catch (e) {
@@ -796,17 +815,43 @@
       speakText(customMsg || "Kuis dimulai! Ayo temukan inti cerita A S I, M, dan B A!", null, false, false);
     }
 
+    function unlockSharedAudioOnGesture() {
+      try {
+        if (!sharedStoryAudio) {
+          sharedStoryAudio = new Audio();
+        }
+        sharedStoryAudio.muted = true;
+        const p = sharedStoryAudio.play();
+        if (p && typeof p.then === "function") {
+          p.then(() => {
+            sharedStoryAudio.pause();
+            sharedStoryAudio.muted = false;
+          }).catch(() => {
+            sharedStoryAudio.muted = false;
+          });
+        } else {
+          sharedStoryAudio.muted = false;
+        }
+      } catch (e) {}
+    }
+
     function stopStoryReading() {
       readSessionId++;
       isReadingStory = false;
       forceFallbackForStory = false;
       activeUtterance = null;
+      utterancePool = [];
+      preloadAudioPool = [];
+
       if (storyKeepAliveTimer) {
         clearInterval(storyKeepAliveTimer);
         storyKeepAliveTimer = null;
       }
+
       try {
-        if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+        if ("speechSynthesis" in window) {
+          window.speechSynthesis.cancel();
+        }
         if (sharedStoryAudio) {
           sharedStoryAudio.onended = null;
           sharedStoryAudio.onerror = null;
@@ -820,12 +865,61 @@
           fallbackTtsAudio = null;
         }
       } catch (e) {}
+
       document.querySelectorAll(".seg-reading").forEach(el => el.classList.remove("seg-reading"));
       document.querySelectorAll(".para-reading").forEach(el => el.classList.remove("para-reading"));
+
       const iconEl = document.getElementById("readStoryIcon");
       const labelEl = document.getElementById("readStoryLabel");
       if (iconEl) iconEl.textContent = "🔊";
       if (labelEl) labelEl.textContent = "Bacakan Cerita";
+    }
+
+    function highlightReadingTarget(paraId, segId) {
+      document.querySelectorAll(".seg-reading").forEach(el => el.classList.remove("seg-reading"));
+      document.querySelectorAll(".para-reading").forEach(el => el.classList.remove("para-reading"));
+      const paraEl = document.getElementById(paraId);
+      if (paraEl) {
+        paraEl.classList.add("para-reading");
+        paraEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+      if (segId) {
+        const segEl = document.getElementById(segId);
+        if (segEl) segEl.classList.add("seg-reading");
+      }
+    }
+
+    function readStoryWithFastAudioFallback(queue, currentSession) {
+      let step = 0;
+
+      function readNext() {
+        if (!isReadingStory || currentSession !== readSessionId) return;
+        if (step >= queue.length) {
+          stopStoryReading();
+          return;
+        }
+
+        const item = queue[step];
+        const nextItem = queue[step + 1] || null;
+        highlightReadingTarget(item.paraId, item.segId);
+
+        // Pra-muat 2 segmen berikutnya agar tidak ada jeda tunggu jaringan
+        if (queue[step + 1]) preloadTtsAudio(queue[step + 1].text);
+        if (queue[step + 2]) preloadTtsAudio(queue[step + 2].text);
+
+        step++;
+        playFallbackAudioTts(item.text, () => {
+          if (!isReadingStory || currentSession !== readSessionId) return;
+          const isSameParagraph = nextItem && nextItem.paraIdx === item.paraIdx;
+          if (isSameParagraph) {
+            readNext();
+          } else {
+            setTimeout(readNext, 100);
+          }
+        });
+      }
+
+      readNext();
     }
 
     function toggleReadStory() {
@@ -840,25 +934,26 @@
         if (ttsIcon) ttsIcon.textContent = "🗣️";
       }
 
-      // Buka kunci (unlock) elemen audio tunggal tepat saat pengguna menekan tombol
-      if (!sharedStoryAudio) {
-        sharedStoryAudio = new Audio();
-      }
-      try {
-        sharedStoryAudio.muted = false;
-        sharedStoryAudio.volume = 1.0;
-      } catch (e) {}
+      unlockSharedAudioOnGesture();
 
       const story = STORIES[currentStoryIdx];
       if (!story) return;
 
-      // Susun antrean setiap kalimat dari paragraf 1 hingga paragraf terakhir (termasuk paragraf ke-4)
-      const queue = [];
+      // Antrean per paragraf untuk speechSynthesis agar alur baca cepat & jeda antar paragraf normal
+      const paraQueue = story.paragraphs.map((p, pIdx) => ({
+        paraIdx: pIdx,
+        paraId: `para-${pIdx}`,
+        text: p.segments.map(s => (s.text || "").trim()).join(" ").trim()
+      })).filter(item => item.text.length > 0);
+
+      // Antrean per segmen untuk cadangan audio (batas 200 karakter per klip)
+      const segQueue = [];
       story.paragraphs.forEach((p, pIdx) => {
         p.segments.forEach((seg, sIdx) => {
           const cleanText = (seg.text || "").trim();
           if (cleanText) {
-            queue.push({
+            segQueue.push({
+              paraIdx: pIdx,
               paraId: `para-${pIdx}`,
               segId: `seg-${pIdx}-${sIdx}`,
               text: cleanText
@@ -867,7 +962,7 @@
         });
       });
 
-      if (queue.length === 0) return;
+      if (paraQueue.length === 0) return;
 
       const currentSession = ++readSessionId;
       isReadingStory = true;
@@ -876,44 +971,80 @@
       if (iconEl) iconEl.textContent = "⏹️";
       if (labelEl) labelEl.textContent = "Hentikan Bacaan";
 
-      try {
-        if ("speechSynthesis" in window) {
-          window.speechSynthesis.cancel();
-        }
-      } catch (e) {}
+      if ("speechSynthesis" in window) {
+        try {
+          if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+            window.speechSynthesis.cancel();
+          }
+          loadIndonesianVoice();
 
-      let step = 0;
-      function readNext() {
-        if (!isReadingStory || currentSession !== readSessionId) {
+          let anyUtteranceStarted = false;
+          utterancePool = [];
+
+          paraQueue.forEach((item, idx) => {
+            const utter = new SpeechSynthesisUtterance(item.text);
+            utter.lang = "id-ID";
+            if (indonesianVoice) {
+              utter.voice = indonesianVoice;
+            }
+            utter.volume = 1.0;
+            utter.rate = 1.02;
+            utter.pitch = 1.0;
+
+            utter.onstart = () => {
+              if (!isReadingStory || currentSession !== readSessionId) return;
+              anyUtteranceStarted = true;
+              highlightReadingTarget(item.paraId, null);
+            };
+
+            utter.onend = () => {
+              if (!isReadingStory || currentSession !== readSessionId) return;
+              if (idx === paraQueue.length - 1) {
+                stopStoryReading();
+              }
+            };
+
+            utter.onerror = () => {
+              if (!isReadingStory || currentSession !== readSessionId) return;
+              if (idx === 0 && !anyUtteranceStarted) {
+                try { window.speechSynthesis.cancel(); } catch (e) {}
+                readStoryWithFastAudioFallback(segQueue, currentSession);
+              }
+            };
+
+            utterancePool.push(utter);
+            window.speechSynthesis.speak(utter);
+          });
+
+          highlightReadingTarget(paraQueue[0].paraId, null);
+
+          // Jika dalam 900ms speechSynthesis tidak mulai bersuara, otomatis beralih ke audio cadangan cepat
+          setTimeout(() => {
+            if (!isReadingStory || currentSession !== readSessionId) return;
+            if (!anyUtteranceStarted && !window.speechSynthesis.speaking) {
+              try { window.speechSynthesis.cancel(); } catch (e) {}
+              readStoryWithFastAudioFallback(segQueue, currentSession);
+            }
+          }, 900);
+
+          storyKeepAliveTimer = setInterval(() => {
+            if (!isReadingStory || currentSession !== readSessionId) {
+              clearInterval(storyKeepAliveTimer);
+              storyKeepAliveTimer = null;
+              return;
+            }
+            try {
+              if (window.speechSynthesis.paused) {
+                window.speechSynthesis.resume();
+              }
+            } catch (e) {}
+          }, 4000);
+
           return;
-        }
-        if (step >= queue.length) {
-          stopStoryReading();
-          return;
-        }
-
-        document.querySelectorAll(".seg-reading").forEach(el => el.classList.remove("seg-reading"));
-        document.querySelectorAll(".para-reading").forEach(el => el.classList.remove("para-reading"));
-
-        const item = queue[step];
-        const paraEl = document.getElementById(item.paraId);
-        if (paraEl) {
-          paraEl.classList.add("para-reading");
-          paraEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
-        }
-        const segEl = document.getElementById(item.segId);
-        if (segEl) {
-          segEl.classList.add("seg-reading");
-        }
-
-        step++;
-        speakText(item.text, () => {
-          if (!isReadingStory || currentSession !== readSessionId) return;
-          setTimeout(readNext, 180);
-        }, true, true, null);
+        } catch (e) {}
       }
 
-      readNext();
+      readStoryWithFastAudioFallback(segQueue, currentSession);
     }
 
     function toggleGuideModal(show) {
@@ -1434,6 +1565,8 @@
     }
 
     function selectTool(tool) {
+      const state = storyStates[currentStoryIdx];
+      if (state && state.dndSolved) return;
       selectedTool = tool;
       playSound("select");
       const tools = [
@@ -1479,12 +1612,18 @@
       if (metaEl) metaEl.textContent = `${story.category} • ${story.paragraphs.length} Paragraf`;
       if (headerLabel) headerLabel.innerHTML = `<span>📖</span> Teks Bacaan (${story.paragraphs.length} Paragraf)`;
 
-      const resetBtn = document.getElementById("resetHighlightBtn");
-      if (resetBtn) {
-        resetBtn.disabled = state.dndSolved;
-        resetBtn.classList.toggle("opacity-50", state.dndSolved);
-        resetBtn.classList.toggle("cursor-not-allowed", state.dndSolved);
+      const lockedBadge = document.getElementById("missionLockedBadge");
+      if (lockedBadge) {
+        lockedBadge.classList.toggle("hidden", !state.dndSolved);
       }
+
+      ["asi", "m", "ba"].forEach(tId => {
+        const toolBtn = document.getElementById(`btn-${tId}`);
+        if (!toolBtn) return;
+        toolBtn.disabled = state.dndSolved;
+        toolBtn.classList.toggle("opacity-50", state.dndSolved);
+        toolBtn.classList.toggle("cursor-not-allowed", state.dndSolved);
+      });
 
       container.innerHTML = "";
 
@@ -1542,6 +1681,15 @@
       const story = STORIES[currentStoryIdx];
       const state = storyStates[currentStoryIdx];
       if (!story || !state || state.dndSolved || isGameOver) return;
+
+      if (state.found.asi && state.found.m && state.found.ba) {
+        showNotification("Langkah 1 Lengkap", "Semua inti ASI, M, dan BA sudah ditemukan. Lanjut ke Langkah 2!", "info", "✅");
+        return;
+      }
+
+      if (state.found[selectedTool]) {
+        autoAdvanceHighlighterTool(state);
+      }
 
       const seg = story.paragraphs[pIdx].segments[sIdx];
       const key = `${pIdx}-${sIdx}`;
@@ -1615,17 +1763,6 @@
           ? "text-xs font-extrabold bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full"
           : "text-xs font-extrabold bg-slate-200 text-slate-700 px-2.5 py-0.5 rounded-full";
       }
-    }
-
-    function resetCurrentStory() {
-      const state = storyStates[currentStoryIdx];
-      if (!state || state.dndSolved || isGameOver) return;
-      state.highlighted = {};
-      state.found = { asi: null, m: null, ba: null };
-      selectTool("asi");
-      renderPassage();
-      updateAsimbaMap();
-      showNotification("Stabilo Direset", "Silakan tandai ulang ASI, M, dan BA.", "info", "🔄");
     }
 
     // =========================================================
@@ -1827,6 +1964,10 @@
     // =========================================================
     function loadStory(idx, announceStart = false) {
       if (idx < 0 || idx >= STORIES.length) return;
+      if (storyStates[idx] && storyStates[idx].dndSolved) {
+        showNotification("Misi Terkunci", "Misi bacaan ini sudah selesai dijawab dan tidak dapat dijawab ulang.", "info", "🔒");
+        return;
+      }
       stopStoryReading();
       currentStoryIdx = idx;
 
@@ -1857,10 +1998,25 @@
     function shuffleAndReloadAllStories() {
       if (isGameOver) return;
       stopStoryReading();
-      STORIES = shuffleArray(build100Stories());
-      initAllStoryStates();
-      loadStory(0, true);
-      showNotification("Cerita Diacak Ulang!", "100 misi bacaan telah diacak ulang.", "info", "🔀");
+
+      // Acak urutan cerita sambil mempertahankan status terkunci pada misi yang sudah selesai dijawab
+      const paired = STORIES.map((story, idx) => ({
+        story,
+        state: storyStates[idx]
+      }));
+      const shuffledPairs = shuffleArray(paired);
+      STORIES = shuffledPairs.map(item => item.story);
+      storyStates = shuffledPairs.map(item => item.state);
+
+      const firstUnsolvedIdx = storyStates.findIndex(st => !st.dndSolved);
+      if (firstUnsolvedIdx === -1) {
+        renderTabs();
+        showNotification("Semua Misi Selesai!", "Seluruh 100 misi bacaan telah selesai dan terkunci.", "success", "🏆");
+        return;
+      }
+
+      loadStory(firstUnsolvedIdx, true);
+      showNotification("Cerita Diacak Ulang!", "Misi yang belum dijawab telah diacak. Misi selesai tetap terkunci.", "info", "🔀");
     }
 
     function initApp() {
